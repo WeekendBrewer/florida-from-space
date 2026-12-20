@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florida From Space — 1.1 Billion Years of Deep-Time Orbital History</title>
+<style>
+  :root {
+    --bg: #050912;
+    --bg-elev: rgba(12, 20, 35, 0.84);
+    --bg-card: rgba(18, 30, 52, 0.78);
+    --bg-hover: rgba(28, 44, 74, 0.88);
+    --border: rgba(165, 202, 240, 0.14);
+    --border-strong: rgba(56, 189, 248, 0.45);
+    --text: #f1f5fa;
+    --text-muted: #9eb2cb;
+    --text-dim: #6e85a3;
+    --accent: #38bdf8;
+    --accent-teal: #2dd4bf;
+    --accent-amber: #f59e0b;
+    --accent-green: #34d399;
+    --era-accent: #34d399;
+    --era-glow: rgba(52, 211, 153, 0.22);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 16px;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 18% -8%, var(--era-glow) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 45% at 88% 4%, rgba(56, 189, 248, 0.13) 0%, transparent 58%),
+      radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.28) 50%, transparent 100%),
+      radial-gradient(1px 1px at 34% 8%, rgba(255,255,255,0.22) 50%, transparent 100%),
+      radial-gradient(1.4px 1.4px at 72% 14%, rgba(255,255,255,0.25) 50%, transparent 100%),
+      radial-gradient(1px 1px at 91% 24%, rgba(255,255,255,0.20) 50%, transparent 100%),
+      linear-gradient(180deg, #07101f 0%, #050912 42%, #04070f 100%);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.62;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-image 0.5s ease;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* Header */
+  .site-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(5, 9, 18, 0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .site-header::after {
+    content: ""; display: block; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--era-accent) 30%, var(--accent) 70%, transparent 100%);
+    opacity: 0.45;
+  }
+  .header-inner {
+    max-width: 1400px; margin: 0 auto;
+    padding: 0.9rem 1.4rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 0.85rem; }
+  .brand-orb {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #bae6fd 0%, #0284c7 45%, #0f766e 72%, #071226 100%);
+    box-shadow: 0 0 24px var(--era-glow), 0 0 12px rgba(56, 189, 248, 0.45), inset -5px -5px 10px rgba(0, 0, 0, 0.55);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-family: var(--serif); font-size: 1.28rem; font-weight: 700;
+    letter-spacing: -0.015em; line-height: 1.15;
+    background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand p { font-size: 0.77rem; color: var(--text-muted); letter-spacing: 0.02em; }
+  .header-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .btn-pill {
+    display: inline-flex; align-items: center; gap: 0.42rem;
+    padding: 0.46rem 0.92rem; border-radius: 999px;
+    background: rgba(18, 30, 52, 0.75); border: 1px solid var(--border);
+    font-size: 0.79rem; font-weight: 600; color: var(--text);
+    transition: all 0.18s ease;
+  }
+  .btn-pill:hover {
+    background: var(--bg-hover); border-color: rgba(186, 230, 253, 0.38);
+    transform: translateY(-1px);
+  }
+  .btn-pill.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: var(--era-accent); color: #ffffff;
+    box-shadow: 0 0 14px var(--era-glow);
+  }
+  .btn-pill.primary {
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    border-color: rgba(255, 255, 255, 0.18); color: #fff;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+  }
+  .btn-pill.primary:hover { filter: brightness(1.1); box-shadow: 0 8px 24px rgba(13, 148, 136, 0.45); }
+
+  /* Main Container */
+  .container { max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.4rem 3.2rem; }
+
+  /* Timeline Rail */
+  .timeline-panel {
+    background: var(--bg-elev);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .timeline-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.8rem;
+  }
+  .timeline-heading {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--text-muted); font-weight: 700;
+  }
+  .timeline-controls { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+  .epoch-rail {
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .epoch-btn {
+    position: relative; overflow: hidden;
+    text-align: left; padding: 0.62rem 0.72rem; border-radius: 12px;
+    background: rgba(16, 26, 46, 0.72); border: 1px solid var(--border);
+    transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex; flex-direction: column; gap: 0.18rem;
+  }
+  .epoch-btn::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2.5px;
+    background: var(--era-accent); opacity: 0; transition: opacity 0.2s;
+  }
+  .epoch-btn:hover {
+    background: var(--bg-hover); border-color: rgba(186, 230, 253, 0.34);
+    transform: translateY(-2px);
+  }
+  .epoch-btn.active {
+    background: linear-gradient(180deg, rgba(25, 44, 76, 0.95) 0%, rgba(14, 24, 44, 0.95) 100%);
+    border-color: var(--era-accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 18px var(--era-glow);
+  }
+  .epoch-btn.active::before { opacity: 1; }
+  .epoch-btn .ep-age { font-family: var(--mono); font-size: 0.71rem; font-weight: 700; color: var(--accent); }
+  .epoch-btn.active .ep-age { color: var(--era-accent); }
+  .epoch-btn .ep-short { font-size: 0.8rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .epoch-btn .ep-sea { font-size: 0.68rem; color: var(--text-muted); }
+
+  .scrubber-row {
+    display: flex; align-items: center; gap: 0.9rem; margin-top: 0.85rem;
+  }
+  .scrubber-row input[type="range"] {
+    flex: 1; accent-color: var(--era-accent); height: 6px; cursor: pointer;
+  }
+  .scrubber-label { font-family: var(--mono); font-size: 0.73rem; color: var(--text-muted); white-space: nowrap; }
+
+  /* Workspace Grid */
+  .stage-grid {
+    display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 1.25rem; align-items: start;
+  }
+
+  /* Orbital Viewport Card */
+  .viewport-card {
+    background: var(--bg-elev);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .viewport-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.55rem; flex-wrap: wrap;
+    padding: 0.75rem 1.05rem;
+    background: rgba(10, 17, 30, 0.88);
+    border-bottom: 1px solid var(--border);
+  }
+  .viewport-tools-left, .viewport-tools-right {
+    display: flex; align-items: center; gap: 0.48rem; flex-wrap: wrap;
+  }
+  .compare-select {
+    background: var(--bg-card); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 0.4rem 0.8rem; font-size: 0.76rem; font-weight: 600;
+  }
+
+  .orbital-frame {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #030710; overflow: hidden; user-select: none;
+  }
+  .orbital-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 11;
+    box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.35);
+  }
+  .orbital-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: opacity 0.28s ease;
+  }
+  .compare-layer { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .compare-layer.active { display: block; }
+  .compare-divider {
+    position: absolute; top: 0; bottom: 0; width: 2px;
+    background: #fff; box-shadow: 0 0 16px rgba(0, 0, 0, 0.95);
+    z-index: 16; display: none; pointer-events: none;
+  }
+  .compare-divider.active { display: block; }
+  .compare-handle {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(5, 9, 18, 0.92); border: 2px solid #fff;
+    color: #fff; font-size: 0.82rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.65);
+  }
+  .compare-range {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: ew-resize; z-index: 18; display: none;
+  }
+  .compare-range.active { display: block; }
+  .compare-badge {
+    position: absolute; top: 0.85rem; z-index: 17;
+    padding: 0.28rem 0.68rem; border-radius: 999px;
+    background: rgba(5, 9, 18, 0.84); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.22);
+    font-family: var(--mono); font-size: 0.7rem; color: #fff; display: none;
+  }
+  .compare-badge.active { display: block; }
+  .compare-badge.left { left: 0.85rem; }
+  .compare-badge.right { right: 0.85rem; }
+
+  /* Modern Coastline SVG Overlay */
+  .coast-overlay {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 10; transition: opacity 0.22s ease;
+  }
+  .coast-overlay.hidden { opacity: 0; }
+  .tectonic-note {
+    position: absolute; top: 0.85rem; left: 50%; transform: translateX(-50%);
+    z-index: 12; background: rgba(5, 9, 18, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid rgba(245, 158, 11, 0.55); color: #fde68a;
+    padding: 0.38rem 0.85rem; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+    display: none;
+  }
+  .tectonic-note.visible { display: block; }
+
+  /* Hotspots */
+  .hotspot-layer { position: absolute; inset: 0; z-index: 14; pointer-events: none; }
+  .hotspot-layer.hidden { display: none; }
+  .hotspot-pin {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(5, 9, 18, 0.86);
+    border: 2px solid var(--era-accent);
+    color: #fff; font-family: var(--mono); font-size: 0.74rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: auto;
+    box-shadow: 0 0 0 5px var(--era-glow), 0 4px 14px rgba(0, 0, 0, 0.65);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+  }
+  .hotspot-pin:hover, .hotspot-pin.selected {
+    transform: translate(-50%, -50%) scale(1.22);
+    background: var(--era-accent); color: #041017; border-color: #fff;
+  }
+
+  /* Hotspot Detail Banner below viewport */
+  .hotspot-drawer {
+    padding: 0.9rem 1.1rem;
+    background: linear-gradient(180deg, rgba(13, 24, 42, 0.95) 0%, rgba(10, 18, 32, 0.98) 100%);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 0.85rem;
+  }
+  .hotspot-drawer-body h4 { font-size: 0.92rem; color: var(--era-accent); margin-bottom: 0.22rem; font-weight: 700; }
+  .hotspot-drawer-body p { font-size: 0.84rem; color: #dbe6f4; }
+  .hotspot-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.55rem; }
+  .hotspot-chip {
+    font-size: 0.72rem; padding: 0.26rem 0.65rem; border-radius: 999px;
+    background: rgba(18, 30, 52, 0.85); border: 1px solid var(--border); color: var(--text-muted);
+    transition: all 0.15s ease;
+  }
+  .hotspot-chip:hover { color: #fff; border-color: rgba(186, 230, 253, 0.35); }
+  .hotspot-chip.active { border-color: var(--era-accent); color: var(--era-accent); background: var(--era-glow); }
+
+  /* Telemetry Strip */
+  .telemetry-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+  }
+  .tele-cell {
+    padding: 0.8rem 0.95rem; border-right: 1px solid var(--border);
+    background: rgba(7, 13, 24, 0.75);
+  }
+  .tele-cell:last-child { border-right: none; }
+  .tele-k { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); font-weight: 700; }
+  .tele-v { font-size: 0.88rem; font-weight: 700; color: #fff; margin-top: 0.18rem; font-variant-numeric: tabular-nums; }
+  .tele-sub { font-size: 0.71rem; color: var(--text-muted); margin-top: 0.08rem; }
+
+  /* Sea-Level Chart Card */
+  .chart-card {
+    margin-top: 1.25rem;
+    background: var(--bg-elev);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.05rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;
+  }
+  .chart-head h3 { font-family: var(--serif); font-size: 1.02rem; font-weight: 700; color: #fff; }
+  .chart-head span { font-size: 0.74rem; color: var(--text-muted); }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  .chart-svg { width: 100%; height: auto; display: block; min-width: 460px; }
+
+  /* Right Narrative Column */
+  .narrative-card {
+    background: var(--bg-elev);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .narrative-hero {
+    padding: 1.35rem 1.4rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(160deg, rgba(20, 36, 62, 0.88) 0%, rgba(10, 18, 32, 0.5) 100%);
+  }
+  .epoch-kicker {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+    color: var(--era-accent); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+  .narrative-hero h2 {
+    font-family: var(--serif); font-size: 1.68rem; font-weight: 700;
+    letter-spacing: -0.02em; line-height: 1.18; color: #ffffff;
+  }
+  .narrative-hero .subtitle { font-size: 0.92rem; color: #b8c9de; margin-top: 0.42rem; line-height: 1.5; }
+
+  .tab-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 9, 18, 0.55);
+  }
+  .tab-btn {
+    padding: 0.78rem 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em;
+    color: var(--text-muted); border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+  .tab-btn.active { color: var(--era-accent); border-bottom-color: var(--era-accent); background: rgba(255, 255, 255, 0.04); }
+
+  .tab-body { padding: 1.25rem 1.4rem 1.45rem; }
+  .prose p {
+    font-family: var(--serif); font-size: 1.01rem; line-height: 1.76;
+    color: #e6eef8; margin-bottom: 1rem;
+  }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* Vantage Switcher & Surface Close-Up Card */
+  .vantage-group {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: rgba(5, 9, 18, 0.85); border: 1px solid rgba(165, 202, 240, 0.22);
+  }
+  .vantage-btn {
+    padding: 0.36rem 0.78rem; border-radius: 999px;
+    font-size: 0.76rem; font-weight: 700; color: var(--text-muted);
+    transition: all 0.18s ease;
+  }
+  .vantage-btn:hover { color: #fff; }
+  .vantage-btn.active {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #fff; box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+  }
+  .surface-badge {
+    position: absolute; bottom: 0.85rem; left: 0.85rem; right: 0.85rem;
+    z-index: 15; padding: 0.68rem 1rem; border-radius: 12px;
+    background: rgba(5, 9, 18, 0.82); backdrop-filter: blur(12px);
+    border: 1px solid rgba(186, 230, 253, 0.24);
+    display: none; align-items: center; justify-content: space-between; gap: 0.9rem;
+  }
+  .surface-badge.visible { display: flex; }
+  .surface-badge-text { font-size: 0.82rem; color: #edf4fc; line-height: 1.42; }
+  .surface-badge-text strong {
+    color: var(--era-accent); font-family: var(--mono); font-size: 0.71rem;
+    text-transform: uppercase; letter-spacing: 0.07em; display: block; margin-bottom: 0.12rem;
+  }
+
+  .surface-card {
+    margin-bottom: 1.15rem; border-radius: 14px; overflow: hidden;
+    background: rgba(14, 24, 42, 0.85); border: 1px solid rgba(165, 202, 240, 0.2);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .surface-thumb-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer;
+  }
+  .surface-thumb-wrap::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 52%, rgba(5, 9, 18, 0.78) 100%);
+  }
+  .surface-thumb-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .surface-thumb-wrap:hover img { transform: scale(1.045); }
+  .surface-thumb-pill {
+    position: absolute; bottom: 0.65rem; right: 0.65rem; z-index: 2;
+    padding: 0.34rem 0.75rem; border-radius: 999px;
+    background: rgba(5, 9, 18, 0.84); backdrop-filter: blur(8px);
+    border: 1px solid var(--era-accent);
+    color: #fff; font-size: 0.72rem; font-weight: 700;
+    transition: background 0.15s;
+  }
+  .surface-thumb-wrap:hover .surface-thumb-pill { background: var(--era-accent); color: #041017; }
+  .surface-card-body { padding: 0.82rem 1rem; }
+  .surface-card-kicker {
+    font-family: var(--mono); font-size: 0.69rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--era-accent); font-weight: 700;
+  }
+  .surface-card-cap { font-size: 0.84rem; color: #c8d7e8; margin-top: 0.24rem; line-height: 1.48; }
+
+  .field-notes {
+    margin-top: 1.15rem; display: grid; grid-template-columns: 1fr; gap: 0.65rem;
+  }
+  .field-note {
+    background: rgba(16, 27, 48, 0.72); border: 1px solid var(--border);
+    border-left: 3px solid var(--era-accent);
+    border-radius: 10px; padding: 0.75rem 0.95rem;
+  }
+  .field-note strong {
+    display: block; font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.09em; color: var(--era-accent); margin-bottom: 0.2rem;
+  }
+  .field-note span { font-size: 0.85rem; color: #e2ecf7; }
+
+  /* Certainty Meter & Evidence */
+  .confidence-box {
+    background: rgba(16, 27, 48, 0.82); border: 1px solid var(--border);
+    border-radius: 12px; padding: 0.95rem 1.05rem; margin-bottom: 1rem;
+  }
+  .conf-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.81rem; font-weight: 700; margin-bottom: 0.45rem; gap: 0.5rem; flex-wrap: wrap; }
+  .conf-track { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .conf-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+  .conf-caption { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.48; }
+
+  .evidence-block {
+    border-radius: 12px; padding: 0.9rem 1.05rem; margin-bottom: 0.9rem;
+    border: 1px solid var(--border);
+  }
+  .evidence-block.high { background: rgba(52, 211, 153, 0.07); border-color: rgba(52, 211, 153, 0.28); }
+  .evidence-block.infer { background: rgba(245, 158, 11, 0.07); border-color: rgba(245, 158, 11, 0.28); }
+  .evidence-block.rock { background: rgba(56, 189, 248, 0.07); border-color: rgba(56, 189, 248, 0.28); }
+  .evidence-block h4 {
+    font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.09em;
+    margin-bottom: 0.5rem;
+  }
+  .evidence-block.high h4 { color: var(--accent-green); }
+  .evidence-block.infer h4 { color: var(--accent-amber); }
+  .evidence-block.rock h4 { color: var(--accent); }
+  .evidence-block ul { padding-left: 1.15rem; font-size: 0.85rem; color: #e4edf8; }
+  .evidence-block li { margin-bottom: 0.45rem; }
+  .evidence-block li:last-child { margin-bottom: 0; }
+
+  /* Primary Sources */
+  .source-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .source-card {
+    display: block; padding: 0.88rem 1.05rem; border-radius: 12px;
+    background: rgba(16, 27, 48, 0.76); border: 1px solid var(--border);
+    transition: border-color 0.18s, background 0.18s, transform 0.15s;
+  }
+  .source-card:hover {
+    background: var(--bg-hover); border-color: var(--era-accent);
+    text-decoration: none; transform: translateY(-1px);
+  }
+  .source-org { font-family: var(--mono); font-size: 0.69rem; color: var(--era-accent); text-transform: uppercase; letter-spacing: 0.06em; }
+  .source-title { font-size: 0.9rem; font-weight: 700; color: #fff; margin: 0.18rem 0 0.28rem; }
+  .source-note { font-size: 0.81rem; color: var(--text-muted); line-height: 1.48; }
+
+  .nav-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.85rem 1.35rem; border-top: 1px solid var(--border);
+    background: rgba(5, 9, 18, 0.55);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(3, 7, 15, 0.82); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    max-width: 680px; width: 100%; max-height: 86vh; overflow-y: auto;
+    background: #0c1424; border: 1px solid var(--border-strong);
+    border-radius: var(--radius); padding: 1.45rem 1.6rem; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+  .modal-head h3 { font-family: var(--serif); font-size: 1.2rem; }
+  .modal-card p, .modal-card li { font-size: 0.89rem; color: var(--text-muted); margin-bottom: 0.68rem; }
+  .modal-card ul { padding-left: 1.2rem; }
+  .modal-card code {
+    font-family: var(--mono); font-size: 0.8rem; background: var(--bg-card);
+    padding: 0.12rem 0.35rem; border-radius: 5px; color: var(--accent);
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .stage-grid { grid-template-columns: 1fr; }
+    .epoch-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .epoch-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tele-cell { border-bottom: 1px solid var(--border); }
+    .tectonic-note { white-space: normal; text-align: center; width: 90%; }
+    .surface-badge { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-orb" aria-hidden="true"></div>
+      <div>
+        <h1>Florida From Space</h1>
+        <p>1.1 Billion Years of Deep-Time Orbital Paleogeography &amp; History</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnPlay" class="btn-pill primary" type="button" title="Spacebar to play/pause">▶ Orbital Tour</button>
+      <button id="btnDirection" class="btn-pill" type="button">Order: Deep Time → 2,000 ya</button>
+      <button id="btnAbout" class="btn-pill" type="button">Methodology &amp; Sources</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Timeline Rail -->
+  <section class="timeline-panel" aria-label="Deep-Time Timeline">
+    <div class="timeline-top">
+      <div class="timeline-heading">Select Orbital Horizon (Logarithmic Deep-Time Scale)</div>
+      <div class="timeline-controls">
+        <span class="scrubber-label" id="stepCounter">Epoch 8 of 8</span>
+      </div>
+    </div>
+    <div id="epochRail" class="epoch-rail"></div>
+    <div class="scrubber-row">
+      <span class="scrubber-label" id="scrubLeft">1.1 Ga</span>
+      <input id="timeScrubber" type="range" min="0" max="7" step="1" value="7" aria-label="Time scrubber">
+      <span class="scrubber-label" id="scrubRight">2,000 ya</span>
+    </div>
+  </section>
+
+  <!-- Main Stage -->
+  <div class="stage-grid">
+    <!-- Left Column: Orbital Viewport + Sea-Level Chart -->
+    <div>
+      <section class="viewport-card" aria-label="Orbital Viewport">
+        <div class="viewport-toolbar">
+          <div class="viewport-tools-left">
+            <div class="vantage-group" role="group" aria-label="Camera vantage">
+              <button id="btnVantageOrbital" class="vantage-btn active" type="button" title="Shortcut: V">Orbital View</button>
+              <button id="btnVantageSurface" class="vantage-btn" type="button" title="Shortcut: V">Surface Close-Up</button>
+            </div>
+            <button id="btnCoast" class="btn-pill active" type="button" title="Shortcut: O">Modern Coastline</button>
+            <button id="btnHotspots" class="btn-pill active" type="button" title="Shortcut: H">Orbital Pins</button>
+            <button id="btnCompare" class="btn-pill" type="button" title="Shortcut: C">Split Compare</button>
+          </div>
+          <div class="viewport-tools-right">
+            <select id="compareSelect" class="compare-select" aria-label="Compare against epoch" style="display:none;"></select>
+          </div>
+        </div>
+
+        <div class="orbital-frame" id="orbitalFrame">
+          <img id="mainOrbitalImg" class="orbital-img" src="assets/images/epoch_8.png" alt="Orbital view of Florida">
+          <div id="compareLayer" class="compare-layer">
+            <img id="compareOrbitalImg" class="orbital-img" src="assets/images/epoch_8.png" alt="Comparison orbital view">
+          </div>
+          <div id="compareDivider" class="compare-divider" style="left:50%;">
+            <div class="compare-handle">↔</div>
+          </div>
+          <input id="compareRange" class="compare-range" type="range" min="5" max="95" value="50" aria-label="Split comparison slider">
+          <div id="compareBadgeLeft" class="compare-badge left"></div>
+          <div id="compareBadgeRight" class="compare-badge right"></div>
+
+          <!-- Pinpoint-Aligned Modern Florida Coastline Overlay (Epochs 3-8) -->
+          <svg id="coastOverlay" class="coast-overlay" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M238.4,136.8 L264.0,132.3 L308.0,126.9 L356.0,136.8 L388.0,150.3 L412.0,190.8 L441.6,191.7 L489.6,169.2 L513.6,154.8 L545.6,169.2 L572.0,202.5 L596.0,238.5 L620.0,259.2 L628.0,292.5 L616.0,328.5 L612.0,352.8 L624.0,378.0 L636.0,361.8 L646.4,355.5 L641.6,382.5 L630.4,403.2 L646.4,432.0 L662.4,457.2 L676.0,448.2 L678.4,472.5 L689.6,486.0 L696.0,511.2 L702.4,529.2 L732.0,547.2 L748.0,574.2 L753.6,595.8 L768.0,599.4 L793.6,594.0 L811.2,589.5 L814.4,574.2 L822.4,550.8 L829.6,532.8 L833.6,499.5 L836.8,460.8 L833.6,430.2 L820.0,394.2 L806.4,355.5 L793.6,319.5 L798.4,298.8 L790.4,286.2 L774.4,256.5 L756.0,229.5 L740.0,190.8 L731.2,148.5 L726.4,124.2 L724.0,97.2 L664.0,112.5 L560.0,103.5 L456.0,99.0 L440.0,72.0 L240.0,72.0 Z"
+                  fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" stroke-dasharray="7 5" />
+            <path d="M817.6,586.8 L806.4,604.8 L785.6,622.8 L761.6,635.4 L737.6,640.8 L716.0,646.2 L696.0,652.5"
+                  fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" stroke-dasharray="5 4" />
+            <path d="M761.6,415.8 L780.8,414.0 L790.4,430.2 L788.0,453.6 L774.4,460.8 L756.8,451.8 L752.0,433.8 Z"
+                  fill="none" stroke="rgba(125,211,252,0.75)" stroke-width="1.8" stroke-dasharray="4 3" />
+            <!-- Reference Cities -->
+            <g font-family="ui-monospace, monospace" font-size="13" fill="#ffffff" stroke="rgba(4,8,18,0.85)" stroke-width="3" paint-order="stroke">
+              <circle cx="497.6" cy="122.4" r="3.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><text x="506" y="126">Tallahassee</text>
+              <circle cx="707.2" cy="132.3" r="3.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><text x="716" y="136">Jacksonville</text>
+              <circle cx="732.0" cy="288.0" r="4" fill="#fbbf24" stroke="#fff" stroke-width="1.4"/><text x="741" y="292">Orlando / Winter Park</text>
+              <circle cx="643.2" cy="346.5" r="3.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><text x="582" y="351">Tampa</text>
+              <circle cx="824.8" cy="543.6" r="3.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><text x="834" y="548">Miami</text>
+              <circle cx="697.6" cy="652.5" r="3.5" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/><text x="615" y="657">Key West</text>
+            </g>
+          </svg>
+
+          <div id="tectonicNote" class="tectonic-note">Tectonic Frame: Florida's basement was not yet in its modern North American position</div>
+          <div id="hotspotLayer" class="hotspot-layer"></div>
+          <div id="surfaceBadge" class="surface-badge">
+            <div class="surface-badge-text">
+              <strong id="surfaceBadgeTitle">Surface Close-Up</strong>
+              <span id="surfaceBadgeCaption"></span>
+            </div>
+            <button id="btnBackOrbital" class="btn-pill" type="button">Back to Orbit</button>
+          </div>
+        </div>
+
+        <!-- Active Hotspot Inspector -->
+        <div class="hotspot-drawer">
+          <div class="hotspot-drawer-body">
+            <h4 id="hotspotTitle">Click an orbital pin to inspect a landmark</h4>
+            <p id="hotspotDesc"></p>
+            <div id="hotspotChips" class="hotspot-pills"></div>
+          </div>
+        </div>
+
+        <!-- Telemetry Strip -->
+        <div class="telemetry-grid">
+          <div class="tele-cell">
+            <div class="tele-k">Geological Epoch</div>
+            <div class="tele-v" id="teleEpoch">—</div>
+            <div class="tele-sub" id="teleAge">—</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k">Paleolatitude</div>
+            <div class="tele-v" id="teleLat">—</div>
+            <div class="tele-sub" id="telePos">—</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k">Relative Sea Level</div>
+            <div class="tele-v" id="teleSea">—</div>
+            <div class="tele-sub" id="teleSeaUnc">—</div>
+          </div>
+          <div class="tele-cell">
+            <div class="tele-k">Dry Land vs. Today</div>
+            <div class="tele-v" id="teleArea">—</div>
+            <div class="tele-sub" id="teleBiome">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Sea-Level Curve -->
+      <section class="chart-card" aria-label="Florida Sea-Level History Chart">
+        <div class="chart-head">
+          <h3>Sea-Level Swings Over the Last 100 Million Years</h3>
+          <span>Click any point to jump to that orbital horizon · Shaded bars show scientific uncertainty ranges</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="seaLevelChart" class="chart-svg" viewBox="0 0 760 220" role="img" aria-label="Relative sea level across Florida's history"></svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Editorial Narrative, Ground Truth, Primary Sources -->
+    <section class="narrative-card" aria-label="Epoch Narrative and Sources">
+      <div class="narrative-hero">
+        <div class="epoch-kicker" id="heroKicker"></div>
+        <h2 id="heroTitle"></h2>
+        <p class="subtitle" id="heroSubtitle"></p>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="story" role="tab" aria-selected="true" type="button">From Orbit</button>
+        <button class="tab-btn" data-tab="evidence" role="tab" aria-selected="false" type="button">Certainty &amp; Evidence</button>
+        <button class="tab-btn" data-tab="sources" role="tab" aria-selected="false" type="button">Primary Sources</button>
+      </div>
+
+      <div class="tab-body" id="tabBody"></div>
+
+      <div class="nav-footer">
+        <button id="btnPrev" class="btn-pill" type="button">← Previous</button>
+        <span class="scrubber-label" id="footerHint">Keys: ← / → · Space · V · O · C</span>
+        <button id="btnNext" class="btn-pill" type="button">Next →</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Methodology Modal -->
+<div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="aboutTitle">How We Reconstruct Florida From Space</h3>
+      <button id="btnCloseModal" class="btn-pill" type="button">✕ Close</button>
+    </div>
+    <p>No satellite circled Earth 100 million—or even 2,000—years ago. Every orbital view in this atlas is a paleogeographic reconstruction grounded in deep petroleum exploration cores, marine seismic reflection profiles, uranium-thorium (U-Th) coral dating, salt-marsh foraminifera records, lake pollen cores, and submerged shelf archaeology.</p>
+    <ul>
+      <li><strong>High Confidence vs. Best Inference:</strong> Deep-time epochs (1.1 Ga–160 Ma) rely on sparse deep boreholes penetrating more than 1,000 meters below Florida's limestone blanket, so continental affinities are well established while exact coastlines remain schematic. Quaternary epochs (125 kya–2 kya) are constrained by dated fossil reefs, marine terraces, and bathymetry, though local glacial isostatic adjustment (GIA) introduces meter-scale shoreline uncertainty.</li>
+      <li><strong>Cartographic Alignment:</strong> Epochs 3 through 8 share a single geographic projection (<code>90.5°W–74.5°W</code>, <code>23.8°N–31.8°N</code>) so the Modern Coastline Overlay and Split Compare slider align directly over the Florida Platform.</li>
+      <li><strong>Offline &amp; GitHub Pages Ready:</strong> Built in pure HTML5, CSS, and vanilla JavaScript with zero external CDN dependencies. Push the companion folder to any GitHub repository and enable GitHub Pages on the root branch to publish immediately.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const EPOCHS = [
+  {
+    id: 1,
+    ageShort: "1.1 Ga–530 Ma",
+    shortTitle: "Gondwana Margin",
+    seaTag: "Uplift-driven",
+    title: "Before Florida Was North America",
+    subtitle: "Florida's deepest bedrock was forged on the volcanic rim of West Africa and Gondwana, half a world away.",
+    epochName: "Neoproterozoic – Early Cambrian",
+    ageDetail: "~1,100 to 530 million years ago",
+    paleolat: "High Southern Latitudes",
+    continentPos: "Western Gondwana (West Africa / N. South America)",
+    seaLevel: "Variable / Orogenic Uplift",
+    seaUnc: "Cryogenian–Cambrian; local arc uplift dominated",
+    landArea: "No Peninsula Yet",
+    biome: "Barren rock (pre-land-plant Earth)",
+    image: "assets/images/epoch_1.png",
+    surfaceImage: "assets/images/surface_1.jpg",
+    surfaceLabel: "Surface View · Barren Gondwanan Volcanic Coast",
+    surfaceCaption: "Dark basaltic peaks, rusty granitic cliffs, and braided gravel rivers pouring into a churning proto-ocean on a planet with zero land plants.",
+    platformAligned: false,
+    confidencePct: 58,
+    confidenceLabel: "Moderate-High on Origin · Schematic on Coastline",
+    confidenceNote: "Deep oil-well cores prove Florida's basement is exotic Gondwanan crust (~552–530 Ma), but because it lies buried under >1,000 m of younger rock, exact ancient shoreline geometry cannot be mapped.",
+    story: [
+      "Look down from orbit half a billion years ago and you will not find a trace of the Sunshine State. There is no peninsula, no Gulf of Mexico, no Atlantic Ocean, and not a single blade of grass or forest canopy anywhere on land. Instead, the granite and metamorphic rock that today sits thousands of feet beneath Orlando and Miami was part of an active, Andean-style volcanic mountain belt welded to the outer edge of the southern supercontinent Gondwana.",
+      "From space, this proto-Florida would have looked stark and alien: jagged charcoal basalt cones and eroded pink-gray granitic highlands—the ancient Osceola Continental Margin Arc—shedding vast braided fans of rusty, iron-oxide sand into a churning proto-ocean. Geochemically, Florida's buried Osceola Granite matches rocks still exposed today in Senegal, while the St. Lucie Metamorphic Complex mirrors the Rokelide mountain belt of Guinea.",
+      "Isotopic fingerprints inside those deep cores hint at an even older 1.0-to-1.1-billion-year-old crustal foundation underneath. Long before Florida ever drifted into the subtropics, its basement was African and South American real estate."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Charcoal basalt, iron-oxide ochre, and dusty pink granite—zero terrestrial green on a planet before land plants." },
+      { label: "Water & Coastline", text: "High-energy rocky shores and turbid blue-green alluvial shelves dropping into the deep indigo proto-Iapetus/Rheic ocean." },
+      { label: "What's Missing", text: "All of Florida's iconic limestone, springs, and beaches—those won't begin accumulating for another 350 million years." }
+    ],
+    highConfidence: [
+      "Florida's basement (the Suwannee Terrane) is exotic to ancestral North America (Laurentia) and originated on the margin of Gondwana.",
+      "Deep petroleum exploration wells (>1,000 m below surface) recover ~552–530 Ma Ediacaran–Early Cambrian igneous and metamorphic crust, including the ~551 Ma Osceola Granite and St. Lucie Metamorphic Complex.",
+      "Detrital zircons in overlying early Paleozoic strata preserve 650–550 Ma Pan-African/Brasiliano populations absent in native Laurentia."
+    ],
+    uncertainties: [
+      "Whether the basement sat strictly against West Africa (Senegal/Guinea) or bridged toward northern South America (Amazonia), as suggested by ca. 1.0 Ga isotopic signatures.",
+      "Exact paleolatitude degrees during 1.1 Ga–530 Ma (by the Early Ordovician ~480 Ma, Florida sat near ~50°S, but older oriented paleomagnetic cores are sparse).",
+      "Exact ancient shoreline geometry and global sea-level meter values during the Cryogenian ('Snowball Earth') to Early Cambrian transition."
+    ],
+    keyEvidence: [
+      "Osceola Granite (~551–550 Ma U-Pb age), St. Lucie Metamorphic Complex, North Florida Volcanic Series, and deep subsurface Suwannee Basin cores."
+    ],
+    hotspots: [
+      { x: 64, y: 55, title: "Osceola Continental Margin Arc", desc: "An Ediacaran (~550 Ma) Andean-style volcanic and plutonic belt whose eroded granitic roots now sit buried beneath central Florida." },
+      { x: 46, y: 36, title: "Barren Alluvial Fans", desc: "Before land plants evolved to stabilize soil, braided rivers swept vast sheets of rusty siliciclastic sand straight into the coastal sea." },
+      { x: 24, y: 26, title: "Proto-Iapetus / Rheic Ocean", desc: "Deep oceanic basins separating Gondwana from ancestral North America (Laurentia), which lay thousands of kilometers away." }
+    ],
+    sources: [
+      { org: "USGS Open-File Report 94-682", title: "Terranes and Overlap Sequences in the Central and Southern Appalachians", url: "https://pubs.usgs.gov/of/1994/0682/report.pdf", note: "Defines the Suwannee terrane and St. Lucie Metamorphic Complex in subsurface Florida." },
+      { org: "Canadian Journal of Earth Sciences (2011)", title: "A Paleogeographical Review of the Peri-Gondwanan Realm", url: "https://cdnsciencepub.com/doi/10.1139/e11-049", note: "Documents pre-Carboniferous Suwannee Terrane geology and the 551 Ma Osceola Granite." },
+      { org: "Boote et al. (2018) · ResearchGate", title: "The Brunswick Suture Zone and Osceola Continental Margin Arc", url: "https://www.researchgate.net/publication/322360785_Preserved_Neoproterozoic_Continental_Collision_in_Southeastern_North_America_The_Brunswick_Suture_Zone_and_Osceola_Continental_Margin_Arc", note: "Interprets the Osceola arc and North Florida Volcanic Series as a ~550 Ma Gondwanan margin arc." },
+      { org: "Heatherington & Mueller · ResearchGate", title: "Mesozoic Igneous Activity in the Suwannee Terrane: Gondwanan Affinities", url: "https://www.researchgate.net/publication/223427561_Mesozoic_Igneous_Activity_in_the_Suwannee_Terrane_Southeastern_USA_Petrogenesis_and_Gondwanan_Affinities", note: "Reports the ~552 Ma oldest dated subsurface Florida rocks and ~1.0 Ga lithospheric isotopic signature." }
+    ]
+  },
+  {
+    id: 2,
+    ageShort: "300–160 Ma",
+    shortTitle: "Pangea & Rift",
+    seaTag: "Rift → Salt Sea",
+    title: "Pangea's Stitch & The Great Rift",
+    subtitle: "Florida gets welded onto North America during Pangea's collision—then stays behind when the supercontinent tears open.",
+    epochName: "Pennsylvanian – Jurassic",
+    ageDetail: "~300 to 160 million years ago",
+    paleolat: "~0° to 15° N",
+    continentPos: "Interior of Pangea → Opening Gulf & Atlantic",
+    seaLevel: "Landlocked → Hypersaline Basin",
+    seaUnc: "Rift subsidence & ±50 m+ eustatic uncertainty",
+    landArea: "Landlocked → Nascent Seaway",
+    biome: "Arid red-bed deserts, basalt flows & salt flats",
+    image: "assets/images/epoch_2.png",
+    surfaceImage: "assets/images/surface_2.jpg",
+    surfaceLabel: "Surface View · Pangea Rift Valley & Louann Salt Flats",
+    surfaceCaption: "Blinding-white salt pans and hypersaline turquoise lagoons baking between brick-red rift cliffs and black CAMP basalt lava flows.",
+    platformAligned: false,
+    confidencePct: 68,
+    confidenceLabel: "High on Tectonic Sequence · Moderate on Exact Salt Timing",
+    confidenceNote: "Radiometric ages pin down Alleghanian suturing (~300 Ma), South Georgia Rift fill (230–200 Ma), and CAMP volcanics (200–183 Ma); exact Louann Salt onset (~170 Ma) varies slightly across models.",
+    story: [
+      "Around 300 million years ago, Gondwana slammed into ancestral North America to assemble the supercontinent Pangea, thrusting up a Himalayan-scale Appalachian mountain chain. Florida's crustal block—the Suwannee Terrane—was caught right in the vise, stitched permanently onto what is now southern Georgia and Alabama. From orbit, the future Florida sat completely landlocked in Pangea's arid red-rock interior.",
+      "Then, about 230 to 200 million years ago, Pangea began to rip apart. Huge fault-bounded valleys—the South Georgia Rift, looking from space like a wider, dustier East African Rift—sliced across northern Florida, filling with brick-red desert sandstones and scarred by black basaltic flood lavas of the Central Atlantic Magmatic Province (CAMP).",
+      "By 170 million years ago, the rift broke open just south and east of the old suture—leaving Florida's African-born crust welded to North America as Africa drifted away. As seawater trickled into the scorching, stretched basin of the infant Gulf of Mexico and evaporated under a tropical sun, blinding-white and pale-pink salt flats—the vast Louann Salt—gleamed from orbit beside narrow ribbons of turquoise brine."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Terracotta red-bed deserts, charcoal CAMP lava fissures, blinding-white salt sabkhas, and electric turquoise hypersaline lagoons." },
+      { label: "Tectonic Twist", text: "If Pangea had rifted 200 km farther north along the original Alleghanian suture, Florida would still be part of West Africa today." },
+      { label: "Birth of the Gulf", text: "By ~160 Ma, seafloor spreading opened the deep Gulf of Mexico and marine waters transgressed over the western Panhandle." }
+    ],
+    highConfidence: [
+      "The Suwannee Terrane sutured to Laurentia during the Alleghanian orogeny (~300 Ma), marked today by the subsurface Brunswick Magnetic Anomaly.",
+      "South Georgia Rift red beds accumulated ~230–200 Ma, followed by CAMP basalt/diabase intrusions dated 199.8–183.5 Ma across northern Florida and Georgia.",
+      "When Pangea rifted apart, the break occurred east/south of Florida's basement, leaving it attached to North America as the Atlantic and Gulf of Mexico opened."
+    ],
+    uncertainties: [
+      "Precise onset age of Louann Salt deposition (~170 Ma Bajocian in recent basin syntheses vs. ~163–162 Ma in older literature).",
+      "Exact pre-salt crustal stretching geometry beneath thousands of meters of younger Coastal Plain cover.",
+      "Absolute global eustatic sea level in meters relative to modern mean sea level during the Permian–Jurassic transition."
+    ],
+    keyEvidence: [
+      "40Ar/39Ar cooling ages from southernmost Appalachian plutons (Ma et al., 2019), zircon/apatite fission-track ages in South Georgia Rift cores, CAMP basalts, Louann Salt, and Upper Jurassic Smackover Formation."
+    ],
+    hotspots: [
+      { x: 52, y: 50, title: "Louann Salt Evaporite Flats", desc: "Blinding-white salt pans and hypersaline turquoise lagoons (~170 Ma) formed as early ocean water flooded and evaporated inside the infant Gulf of Mexico." },
+      { x: 35, y: 31, title: "South Georgia Rift & CAMP Basalts", desc: "Triassic–Early Jurassic fault valleys filled with red desert sediments and scarred by dark volcanic flows dated 199.8–183.5 Ma." },
+      { x: 75, y: 40, title: "Nascent Central Atlantic Seaway", desc: "A narrow, deepening blue rift ocean widening as West Africa pulled away to the southeast, leaving Florida attached to North America." }
+    ],
+    sources: [
+      { org: "Geology (GSA, 2019)", title: "From the Alleghanian to the Atlantic: Extensional Collapse of the Southernmost Appalachian Orogen", url: "https://www.researchgate.net/publication/331423327_From_the_Alleghanian_to_the_Atlantic_Extensional_collapse_of_the_southernmost_Appalachian_orogen", note: "Links Alleghanian collision to Permian–Triassic collapse and Atlantic rifting via Ar/Ar cooling ages." },
+      { org: "Geosphere (GSA, 2022)", title: "U-Pb and Fission-Track Data Constraining the South Georgia Rift", url: "https://pubs.geoscienceworld.org/gsa/geosphere/article/18/4/1330/614326/U-Pb-and-fission-track-data-from-zircon-and", note: "Dates South Georgia Rift sedimentary fill to ca. 230–200 Ma." },
+      { org: "Cambridge University Press (2019)", title: "Gulf of Mexico Sedimentary Basin: Mesozoic Depositional Evolution", url: "https://www.cambridge.org/core/books/gulf-of-mexico-sedimentary-basin/mesozoic-depositional-evolution/9D46797AF2AF8D0F2E8FDE4C33E8E6C3", note: "Details Louann Salt deposition (~170 Ma) and Gulf seafloor spreading (~160 Ma)." },
+      { org: "Florida DEP / Geological Survey", title: "Geology of Florida (Overview)", url: "https://floridadep.gov/sites/default/files/Geology%20of%20Florida%20-%20Christopher%20Bayliss.pdf", note: "State geological survey summary of Florida's Pangea assembly and rifting." }
+    ]
+  },
+  {
+    id: 3,
+    ageShort: "~100 Ma",
+    shortTitle: "Carbonate Sea",
+    seaTag: "+100 m (±50)",
+    title: "The Submerged Carbonate Fortress",
+    subtitle: "Zero dry land: Florida glows from space like a colossal, dinosaur-era Great Bahama Bank.",
+    epochName: "Mid-Cretaceous (Albian–Cenomanian)",
+    ageDetail: "~100 million years ago",
+    paleolat: "~25° N",
+    continentPos: "SE Trailing Margin of North America",
+    seaLevel: "+100 m (+330 ft)",
+    seaUnc: "±50 m (broader range +100 to +200 m)",
+    landArea: "0% (Fully Submerged)",
+    biome: "Shallow tropical rudist reef & carbonate bank",
+    image: "assets/images/epoch_3.png",
+    surfaceImage: "assets/images/surface_3.jpg",
+    surfaceLabel: "Underwater View · Mid-Cretaceous Rudist Reef Sea",
+    surfaceCaption: "Sunbeams piercing crystal-clear tropical water over cone-shaped rudist clam reefs, coiled ammonites, and the steep Florida Escarpment drop-off.",
+    platformAligned: true,
+    confidencePct: 82,
+    confidenceLabel: "High on Submerged Bank & Escarpment · Moderate on Peak Sea Level",
+    confidenceNote: "Deep boreholes and seismic profiles prove a massive, 900–4,000 m thick carbonate platform existed here; exact global highstand amplitude (+100 ± 50 m vs. older +250 m models) remains refined.",
+    story: [
+      "Fast-forward to the height of the Age of Dinosaurs, 100 million years ago. Earth is a hothouse with no polar ice caps, and global seas stand roughly 100 meters (330 feet) higher than today. From space, Florida is completely underwater—yet it would be one of the brightest, most eye-catching features on the entire planet.",
+      "Just like the modern Bahamas multiplied several times over, the Florida–Bahamas Carbonate Platform glowed electric turquoise and milky white against the dark indigo abyss of the Gulf of Mexico. A swift marine current sweeping through the Suwannee Channel to the north deflected muddy rivers from mainland North America, keeping the water crystal clear. Trillions of marine organisms—including bizarre, cone-shaped reef-building clams called rudists—built a colossal submarine limestone fortress up to 4,000 meters thick.",
+      "Along the platform's western edge, the seafloor dropped like a cliff into the deep Gulf—forming the steep Florida Escarpment, a drowned underwater canyon wall that still plunges nearly two kilometers beneath the waves today."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Luminous aquamarine and milky-white carbonate muds framed by a razor-sharp transition into deep navy-indigo abyssal water." },
+      { label: "Why So Pure?", text: "The Suwannee Channel acted as a marine moat, blocking Appalachian mud and sand so pure limestone could stack miles thick." },
+      { label: "Toggle the Overlay", text: "Turn on 'Modern Coastline' to see how every modern Florida city sat underwater on this giant sunlit shelf." }
+    ],
+    highConfidence: [
+      "At ~100 Ma, the Florida–Bahamas region was a massive, submerged, subtropical shallow carbonate platform (~25°N) isolated from North American siliciclastic mud.",
+      "Lower Cretaceous carbonates reach ~4,000 m (~13,100 ft) thick in the Apalachicola Basin (borehole Sohio 3890-1) and ~900 m nearshore.",
+      "Seismic profiles image the steep rudist-rimmed West Florida Escarpment, still preserving 0.7–1.9 km of exposed submarine relief."
+    ],
+    uncertainties: [
+      "Exact global eustatic highstand peak (+100 ± 50 m via backstripping in Miller et al. 2005 vs. +100–200 m+ in other syntheses).",
+      "Driver of short-term (<1 Myr) Cretaceous sea-level cycles (aquifer-eustasy vs. small ephemeral polar ice).",
+      "Whether any tiny, temporary carbonate sand cays briefly poked above high tide across the vast submerged interior."
+    ],
+    keyEvidence: [
+      "Borehole Sohio 3890-1, seismic lines GWT86-1/9/18, Lower Cretaceous rudist grainstone shelf-margin facies, Sunniland Formation patch reefs, and Cedar Keys evaporites."
+    ],
+    hotspots: [
+      { x: 33.8, y: 60.0, title: "Florida Escarpment (Rudist Rim)", desc: "A towering submarine cliff lined by Cretaceous rudist-clam reefs, plunging abruptly 1–2 km into the dark abyssal Gulf of Mexico." },
+      { x: 54.4, y: 52.5, title: "Submerged Carbonate Bank", desc: "Sunlit turquoise lagoons only meters to tens of meters deep, steadily piling up up to 4,000 meters of white limestone." },
+      { x: 43.8, y: 12.5, title: "Suwannee Channel / Georgia Seaway", desc: "A deeper blue-green marine current moat keeping North American river mud away from the crystal-clear carbonate factory." }
+    ],
+    sources: [
+      { org: "Science (Miller et al., 2005)", title: "The Phanerozoic Record of Global Sea-Level Change", url: "https://www.researchgate.net/publication/7458328_The_Phanerozoic_Record_of_Global_Sea-Level_Change", note: "Backstripped global sea-level curve placing peak Cretaceous long-term sea level at +100 ± 50 m." },
+      { org: "Geosphere (GSA, 2022)", title: "Bolide Impact Effects on the West Florida Platform, Gulf of Mexico", url: "https://pubs.geoscienceworld.org/gsa/geosphere/article/18/3/1077/612576/Bolide-impact-effects-on-the-West-Florida-Platform", note: "Documents ~4,000 m Lower Cretaceous carbonate thickness and 0.7–1.9 km Florida Escarpment relief." },
+      { org: "AAPG Bulletin", title: "Lower Cretaceous Shelf-Margin Carbonate Facies", url: "https://pubs.geoscienceworld.org/aapg/aapgbull/article/63/3/416/558622/Lower-Cretaceous-Shelf-Margin-Carbonate-Facies", note: "Details rudist grainstone reef margins along the Florida Escarpment." },
+      { org: "Geological Society of London (2019)", title: "Cretaceous Climate Events and Short-Term Sea-Level Changes", url: "https://pubs.geoscienceworld.org/gsl/books/edited-volume/2288/book-pdf/6874133/9781786204806.pdf", note: "Synthesizes greenhouse Cretaceous sea-level mechanisms and aquifer-eustasy." }
+    ]
+  },
+  {
+    id: 4,
+    ageShort: "30–25 Ma",
+    shortTitle: "Ocala Island",
+    seaTag: "−20 m swings",
+    title: "First Landfall — Ocala Island",
+    subtitle: "Antarctic ice sheets lock up ocean water, allowing Florida's first dry limestone island to poke above the waves.",
+    epochName: "Oligocene (Rupelian–Chattian)",
+    ageDetail: "~30 to 25 million years ago",
+    paleolat: "~25°–30° N",
+    continentPos: "Florida Platform (~500 km wide bank)",
+    seaLevel: "−20 m lowstands (40–60 m swings)",
+    seaUnc: "±10 m at Oi-1 (~34 Ma) / Mi2 (~30 Ma)",
+    landArea: "~10–15% (Emergent Core)",
+    biome: "Subtropical karst island, scrub & early mammals",
+    image: "assets/images/epoch_4.png",
+    surfaceImage: "assets/images/surface_4.jpg",
+    surfaceLabel: "Surface View · Oligocene Ocala Island Karst Oasis",
+    surfaceCaption: "Weathered white limestone karst and a freshwater sinkhole spring fringed by palms, ferns, and early three-toed horses beside the shallow sea.",
+    platformAligned: true,
+    confidencePct: 76,
+    confidenceLabel: "High on First Emergence · Uncertain on Exact Shoreline",
+    confidenceNote: "The ~29 Ma I-75 fossil sinkhole proves terrestrial mammals lived on dry north-central Florida limestone, though 40–60 m sea-level swings repeatedly expanded and shrank the island.",
+    story: [
+      "Around 34 to 30 million years ago, Earth crossed a planetary tipping point. As Antarctica froze over for the first time, continental ice sheets locked up massive volumes of ocean water, sending global sea levels plunging in 40-to-60-meter swings. For the first time in Florida's long marine history, dry land broke the surface.",
+      "From orbit, the 500-kilometer-wide Florida Platform still glowed mostly turquoise beneath shallow seas—but right in the north-center sat a pale cream-and-olive blister of dry karst limestone: Ocala Island. Just to its north, the deep-blue Suwannee Strait still separated this fledgling island from mainland Georgia, though faint tan sediment plumes from eroding Appalachian rivers were beginning to spill into the channel.",
+      "We know this dry limestone wasn't barren. A tiny ancient sinkhole uncovered near Gainesville along Interstate 75—dated to roughly 29 million years ago—preserves Florida's oldest land-mammal community: three-toed early horses (Miohippus), bear-dogs, peccaries, oreodonts, bats, and boas. Their presence tells paleontologists that at low sea stands, Ocala Island even linked intermittently to the North American mainland."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "A single cream-and-olive karstic island speckled with dark green sinkhole hammocks inside a bright turquoise sea." },
+      { label: "First Land Wildlife", text: "Early horses, peccaries, bats, and snakes colonized the emerging limestone karst by ~29 million years ago." },
+      { label: "The Coming Shift", text: "Muddy tan plumes entering the northern Suwannee Strait herald the end of Florida's pure-limestone isolation." }
+    ],
+    highConfidence: [
+      "East Antarctic Ice Sheet growth (Oi-1 ~34 Ma, Mi2 ~30 Ma) drove major 40–60 m Oligocene sea-level swings, with lowstands reaching ~−20 ± 10 m below today.",
+      "Suwannee Limestone (19–480 ft thick; 87Sr/86Sr ages 35.5–33.6 Ma) records shallow carbonate deposition across the 500-km-wide Florida Platform.",
+      "The ~29 Ma I-75 Site sinkhole near Gainesville confirms dry karstic land and terrestrial mammals in north-central Florida."
+    ],
+    uncertainties: [
+      "Exact coastline geometry and acreage of Ocala Island at any single instant, due to subsequent erosion and huge 40–60 m glacio-eustatic swings.",
+      "How frequently Ocala Island was isolated vs. connected to the mainland—plains taxa like equids and Daphoenus at I-75 imply at least intermittent land bridges.",
+      "Exact timing of final Suwannee Strait closure (late Oligocene vs. early Miocene across regional studies)."
+    ],
+    keyEvidence: [
+      "Suwannee Limestone (FGS cores Bass 1 W-10480 & Alum Bluff 1 W-6901), I-75 Site (UF AL018, ~29 Ma), and seismic/contourite records of Gulf-to-Atlantic flow through the Suwannee Strait."
+    ],
+    hotspots: [
+      { x: 50.9, y: 29.4, title: "Ocala Island & I-75 Fossil Sinkhole", desc: "North-central Florida's first emergent limestone core—home ~29 Ma to early three-toed horses, peccaries, bats, and snakes." },
+      { x: 46.9, y: 15.6, title: "Suwannee Strait / Gulf Trough", desc: "A marine seaway channeling currents from the Gulf to the Atlantic, now beginning to receive tan Appalachian river sediments." },
+      { x: 48.1, y: 62.5, title: "Submerged Suwannee Limestone Ramp", desc: "Hundreds of kilometers of shallow carbonate shelf still underwater south and west of the emergent island." }
+    ],
+    sources: [
+      { org: "USGS NGMDB Geolex", title: "Suwannee Limestone Stratigraphic References", url: "https://ngmdb.usgs.gov/Geolex/UnitRefs/SuwanneeRefs_4029.html", note: "Official USGS compilation of thickness, lithology, FGS cores, and strontium-isotope dates (35.5–33.6 Ma)." },
+      { org: "USGS Open-File Report 01-303", title: "Early Geologic History of the Florida Platform", url: "https://pubs.usgs.gov/of/2001/of01-303/geology.html", note: "Synthesizes the 500-km platform, West Florida Escarpment, and late Oligocene infilling of the Suwannee Seaway." },
+      { org: "Florida Museum of Natural History", title: "I-75 Site (~29 Ma Terrestrial Vertebrates)", url: "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/sites/i-75-site/", note: "Primary record of Florida's oldest land-mammal fauna and mainland-connection evidence." },
+      { org: "Oceanography (Miller et al., 2020)", title: "Ancient Sea Level as Key to the Future", url: "https://tos.org/oceanography/article/ancient-sea-level-as-key-to-the-future", note: "Quantifies Oi-1 / Mi2 Antarctic glaciation sea-level falls (−20 ± 10 m; 40–60 m swings)." }
+    ]
+  },
+  {
+    id: 5,
+    ageShort: "15–5 Ma",
+    shortTitle: "Sand & Phosphate",
+    seaTag: "−50 m → +22 m",
+    title: "The Appalachian Sand Avalanche",
+    subtitle: "Quartz sands choke the Suwannee Strait, weld Florida to the continent, and build the Central Highlands spine.",
+    epochName: "Mid–Late Miocene to Early Pliocene",
+    ageDetail: "~15 to 5 million years ago",
+    paleolat: "~25°–30° N (Modern)",
+    continentPos: "Permanently Welded to North America",
+    seaLevel: "<+12 m (Late Mio.) → +22 m (Plio.)",
+    seaUnc: "±10 m (Pliocene warm peak ~20–35 m)",
+    landArea: "~45–60% (Growing Peninsula)",
+    biome: "Humid subtropical forests & nutrient-rich phosphate bays",
+    image: "assets/images/epoch_5.png",
+    surfaceImage: "assets/images/surface_5.jpg",
+    surfaceLabel: "Surface View · Miocene Subtropical Jungle & Phosphate Bay",
+    surfaceCaption: "Humid pine, oak, palm, and cypress wetlands along white quartz sandbars, where four-tusked gomphotheres and tapirs foraged beside Bone Valley bays.",
+    platformAligned: true,
+    confidencePct: 84,
+    confidenceLabel: "High on Siliciclastic Invasion · Moderate on Pliocene Peak",
+    confidenceNote: "Massive Hawthorn Group and Bone Valley deposits document the quartz-sand influx and rich marine-terrestrial life; exact early Pliocene sea-level highstand (20–35 m) remains refined.",
+    story: [
+      "Between 15 and 5 million years ago, Florida underwent a dramatic geological makeover. Rejuvenated erosion in the distant Appalachian Mountains sent a relentless river of quartz sand, silt, and clay tumbling southward. That sediment avalanche completely choked the Suwannee Strait, permanently welding peninsular Florida onto mainland North America.",
+      "From orbit, the transformation would have been unmistakable. Longshore ocean currents swept bright quartz sand down the eastern flank of the platform, piling up the elongated north–south sandy spine that would become the Lake Wales Ridge and Central Florida Highlands. Meanwhile, the shallow bays off west-central and south-central Florida no longer glowed pure Bahamian turquoise—they turned turbid, nutrient-rich olive-green and teal-brown.",
+      "Upwelling, phosphate-rich seas (the Hawthorn Group and Bone Valley) fueled an astonishing explosion of marine life: giant megalodon sharks, rays, dugongs, whales, and seabirds swarmed just offshore of lush subtropical pine, oak, and walnut forests roamed by rhinos, dwarf tapirs, three-toed horses, gomphotheres, and early saber-toothed cats."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Deep green northern peninsula tapering into bright tan quartz-sand ridges, bordered by turbid olive-teal phosphorite seas." },
+      { label: "Bone Valley Bounty", text: "The Palmetto Fauna (~5–4.5 Ma) alone preserves 191 vertebrate species—from 20 shark species to 63 land mammals." },
+      { label: "South Florida Still Missing", text: "Everything south of today's Lake Okeechobee remained a shallow marine bay accumulating sandy Tamiami and Arcadia beds." }
+    ],
+    highConfidence: [
+      "Appalachian quartz-rich siliciclastics permanently filled the Suwannee Strait/Gulf Trough, moving southward along the eastern platform while carbonates persisted farther west.",
+      "A late Miocene river delta up to 120 m thick filled accommodation space in south-central Florida (USGS OFR 01-303).",
+      "Middle Miocene cooling steps (Mi3a/Mi3/Mi4, 14.8–12.8 Ma) dropped sea level sharply; productive Hawthorn Group & Bone Valley bays preserved world-class fossil sites (Love Site ~9.5–9 Ma, Montbrook ~5.5–5 Ma, Palmetto Fauna ~5–4.5 Ma)."
+    ],
+    uncertainties: [
+      "Exact Early–Mid Pliocene sea-level highstand (~20–35 m range; dynamic mantle topography complicates shoreline elevation reconstructions).",
+      "Time-averaging in Bone Valley deposits: rare earth element (REE) signatures show marine and land bones were mixed across multiple sea-level cycles.",
+      "Whether the proto-Lake Wales Ridge stayed a continuous peninsula or briefly fragmented into barrier islands during short Pliocene highstands."
+    ],
+    keyEvidence: [
+      "Hawthorn Group (Arcadia & Peace River Formations), Bone Valley phosphorite (25–50 ft thick), Love Site (>20,000 specimens), Montbrook, and Palmetto Fauna (~50,000 specimens, 191 taxa)."
+    ],
+    hotspots: [
+      { x: 52.5, y: 52.5, title: "Bone Valley Phosphorite Bays", desc: "Nutrient-rich, olive-teal nearshore bays teeming with sharks, whales, and dugongs—today's Central Florida Phosphate District." },
+      { x: 56.3, y: 42.5, title: "Proto-Lake Wales Ridge", desc: "Appalachian quartz sand swept southward by coastal currents, sculpting Florida's central sandy backbone." },
+      { x: 46.9, y: 17.5, title: "Infilled Suwannee Strait", desc: "Once a deep ocean channel, now completely plugged by Appalachian sand and clay—opening the highway for continental mammals." }
+    ],
+    sources: [
+      { org: "USGS Open-File Report 01-303", title: "Early Geologic History: The Siliciclastic Invasion", url: "https://pubs.usgs.gov/of/2001/of01-303/geology.html", note: "Documents the Appalachian quartz-sand influx, east-vs-west facies split, and 120 m late Miocene delta." },
+      { org: "Florida Museum of Natural History", title: "Palmetto Fauna (Bone Valley Formation)", url: "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/sites/palmetto-fauna/", note: "Details Hawthorn/Bone Valley stratigraphy, 191 vertebrate taxa, and REE time-averaging." },
+      { org: "Florida Museum of Natural History", title: "Love Site (~9.5–9 Ma)", url: "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/sites/love-site/", note: "Late Miocene fluvial/estuarine channel deposit with >20,000 specimens." },
+      { org: "Florida Museum of Natural History", title: "Montbrook Site (~5.5–5 Ma)", url: "https://www.floridamuseum.ufl.edu/florida-vertebrate-fossils/sites/montbrook/", note: "Reworked Hawthorn Group sediments capturing mixed marine and terrestrial megafauna." }
+    ]
+  },
+  {
+    id: 6,
+    ageShort: "125–100 kya",
+    shortTitle: "Coral Archipelago",
+    seaTag: "+6 to +9 m",
+    title: "The Last Interglacial Coral Archipelago",
+    subtitle: "In a world just ~1°C warmer than 1850, South Florida vanishes underwater—and the bedrock of Miami and the Keys is born.",
+    epochName: "Late Pleistocene (MIS 5e / Sangamonian)",
+    ageDetail: "~125,000 to 100,000 years ago",
+    paleolat: "Modern (24.5°–31° N)",
+    continentPos: "Modern North American Margin",
+    seaLevel: "+6.6 to +8.3 m (+22 to +27 ft)",
+    seaUnc: "Global +6–9 m; N. Keys up to +8.6 m",
+    landArea: "~55–65% (South FL Submerged)",
+    biome: "Coral reef tract, ooid shoals & sandy island spine",
+    image: "assets/images/epoch_6.png",
+    surfaceImage: "assets/images/surface_6.jpg",
+    surfaceLabel: "Underwater View · Last Interglacial Key Largo Coral Reef",
+    surfaceCaption: "Living dome-shaped brain and star corals thriving beneath electric-turquoise seas right beside the rippled white ooid sandbars that built Miami.",
+    platformAligned: true,
+    confidencePct: 90,
+    confidenceLabel: "Very High Confidence (U-Th Coral Dated)",
+    confidenceNote: "35 high-precision uranium-thorium coral dates from the Key Largo Limestone and WALIS coastal indicators tightly constrain South Florida's highstand to +6.6 to +8.3 m around ~120 kya.",
+    story: [
+      "Jump ahead to 120,000 years ago, during the warm peak of the Last Interglacial (Marine Isotope Stage 5e). Global temperatures averaged only about 1°C warmer than pre-industrial 1850—yet smaller Greenland and Antarctic ice sheets pushed South Florida's sea level roughly 6.6 to 8.3 meters (22 to 27 feet) higher than today.",
+      "From space, Florida looks dramatically slender and truncated. Everything from today's Lake Okeechobee south to Key West has vanished beneath a luminous, Bahama-like turquoise sea. Central Florida tapers to a narrow peninsula and an archipelago of sandy islands along the Lake Wales Ridge. Yet right under those clear shallow waves, the geological blueprints of modern South Florida are being built in real time.",
+      "Along the submerged eastern rim, strong tidal currents roll microscopic calcium-carbonate pearls called ooids into gleaming white underwater sandbars sliced by dark blue tidal channels—the future Miami Limestone and Atlantic Coastal Ridge. Just seaward, a sweeping emerald-and-amber arc of massive star and brain corals thrives for at least 9,000 years, building the Key Largo Limestone that will one day emerge as the Upper Florida Keys."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Electric turquoise shallow sea over submerged South Florida, streaked with bright white Miami ooid sandwaves and a dark-emerald coral reef arc." },
+      { label: "Fossil Reefs You Can Walk On", text: "At Windley Key Fossil Reef Geological State Park, quarry walls expose these exact 120,000-year-old brain and star corals." },
+      { label: "Source Conflict Flagged", text: "Note: An NPS park webpage cites a '+100 ft' rise here, but modern U-Th coral dating (USGS / WALIS) firmly constrains MIS 5e to ~+20–28 ft (+6–8.6 m)." }
+    ],
+    highConfidence: [
+      "Peak MIS 5e (~125–119 ka) completely submerged South Florida under shallow marine carbonate waters for at least ~9,000 years.",
+      "35 U-Th coral dates in the Key Largo Limestone and ooid trends in the Miami Limestone establish local relative sea level at +6.6 to +8.3 m (+22–27 ft), up to +8.6 m in the northern Keys.",
+      "Massive star and brain corals (Montastraea, Diploria, Colpophyllia, Porites)—not modern elkhorn coral—built the Key Largo reef framework; ooid tidal bars built Miami's coastal ridge."
+    ],
+    uncertainties: [
+      "Whether MIS 5e had one smooth sea-level peak or multiple rapid sub-orbital oscillations (documented in Bahamian reefs, still debated in Florida outcrops).",
+      "Separating true global ice-volume rise from local glacial isostatic adjustment (GIA) on the peripheral bulge of North American ice sheets.",
+      "Exact age of East Coast coquina ridges (Anastasia Formation): some northeast Florida/Merritt Island ridges return younger MIS 5c OSL dates rather than MIS 5e."
+    ],
+    keyEvidence: [
+      "Key Largo Limestone (50–174 ft thick; 35 U-Th coral ages), Miami Limestone (ooid shoal & bryozoan lagoon facies), Pamlico (8–25 ft) & Talbot (25–42 ft) marine terraces, WALIS database."
+    ],
+    hotspots: [
+      { x: 64.1, y: 75.6, title: "Miami Limestone Ooid Shoals", desc: "Bright white underwater carbonate sandbars sculpted by tides—forming the future Atlantic Coastal Ridge beneath downtown Miami." },
+      { x: 61.4, y: 86.5, title: "Living Key Largo Coral Reef", desc: "A thriving, 9,000-year-long reef tract of massive brain and star corals growing underwater where the Upper Keys stand today." },
+      { x: 56.4, y: 53.1, title: "Lake Wales Ridge Archipelago", desc: "High sandy ridges in central Florida poking above the highstand sea as a narrow peninsula and chain of coastal islands." }
+    ],
+    sources: [
+      { org: "USGS / Quaternary Science Reviews (Muhs et al., 2011)", title: "Sea-Level History of the Past Two Interglacial Periods: U-Series Dating of Florida Reefs", url: "https://www.usgs.gov/publications/sea-level-history-past-two-interglacial-periods-new-evidence-u-series-dating-reef", note: "35 U-Th coral ages constraining the ≥9,000-year highstand and +6.6 to +8.3 m South Florida RSL." },
+      { org: "Earth System Science Data (Dutton et al., 2022)", title: "Compilation of Last Interglacial (MIS 5e) Sea-Level Indicators (WALIS)", url: "https://essd.copernicus.org/articles/14/2385/", note: "Synthesizes Florida & Bahamas RSL indicators (+8.3–8.6 m N. Keys), GIA caveats, and Anastasia Formation OSL dates." },
+      { org: "Florida Geological Survey / FDEP", title: "Key Largo Limestone", url: "https://floridadep.gov/fgs/fgs/content/key-largo-limestone", note: "Details reef thickness (50–174 ft), dominant coral species, Windley Key exposure, and African-dust terra rossa." },
+      { org: "National Park Service (Everglades)", title: "Everglades Geology", url: "https://www.nps.gov/ever/learn/nature/evergeology.htm?level=1", note: "Explains Miami Limestone ooid-to-bryozoan facies (note: contains an outdated '100 ft' sea-level figure superseded by U-Th dating)." }
+    ]
+  },
+  {
+    id: 7,
+    ageShort: "20–10 kya",
+    shortTitle: "Ice Age Giant",
+    seaTag: "−120 → −35 m",
+    title: "The Double-Wide Ice Age Peninsula",
+    subtitle: "With ocean water locked in northern glaciers, Florida swells to twice its width—a dry savanna of sinkhole oases and early humans.",
+    epochName: "Last Glacial Maximum → Early Holocene",
+    ageDetail: "~20,000 to 10,000 years ago",
+    paleolat: "Modern (24.5°–31° N)",
+    continentPos: "Exposed West Florida Shelf",
+    seaLevel: "−120 m (LGM) → −30 to −40 m (10 kya)",
+    seaUnc: "±5–10 m (bathymetry & local GIA)",
+    landArea: "~2.0× Modern Width (LGM)",
+    biome: "Arid savanna & oak scrub → karst spring oases",
+    image: "assets/images/epoch_7.png",
+    surfaceImage: "assets/images/surface_7.jpg",
+    surfaceLabel: "Surface View · Ice Age Savanna & Karst Sinkhole Oasis",
+    surfaceCaption: "An arid golden-tan oak-scrub plain across the exposed shelf, centered on a deep sapphire karst sinkhole watering hole visited by American mastodons.",
+    platformAligned: true,
+    confidencePct: 92,
+    confidenceLabel: "Very High Confidence (Bathymetry, Pollen & Radiocarbon)",
+    confidenceNote: "Shelf bathymetry, Lake Tulane's 62,000-year pollen core, and 71 radiocarbon dates at Page-Ladson firmly anchor Florida's double-wide Ice Age outline, arid climate, and pre-Clovis human presence.",
+    story: [
+      "At the height of the Last Glacial Maximum (~20,000–18,000 years ago), mile-thick ice sheets smothered Canada and the northern United States, dropping global sea level roughly 120 meters (nearly 400 feet). From space, Florida looks almost unrecognizable: a broad, bulbous, wedge-shaped peninsula roughly twice as wide as today.",
+      "Because the Gulf shelf slopes gently westward, the entire West Florida Shelf stood high and dry—putting modern Tampa nearly 200 kilometers inland. Even the Great Bahama Bank rose as a massive dry limestone island! Instead of lush emerald wetlands, orbital colors were dusty tan, ochre, and pale olive: cooler, drier ragweed savannas and oak scrub crossed by sinuous paleorivers. There was no Everglades and no Tampa Bay.",
+      "Freshwater was scarce on this parched limestone plain, drawing mastodons, mammoths, giant tortoises, and Florida's earliest people to deep, water-filled karst sinkholes like Page-Ladson (where humans butchered a mastodon ~14,550 years ago) and Little Salt Spring. By 10,000 years ago, melting glaciers had raised seas back to ~30–40 meters below today—shrinking the peninsula rapidly, though the Gulf shore still lay tens of kilometers west of modern beaches as megafauna vanished and oak woodlands spread."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Dusty buff, ochre, and pale olive-tan across an immense flat shelf plain; dark green ribbons only along incised rivers and deep sinkholes." },
+      { label: "20 kya vs. 10 kya", text: "At 20 kya, sea level was ~120 m lower (~2× width); by 10 kya, rapid meltwater rise brought seas to ~30–40 m below present—still tens of km offshore." },
+      { label: "Humans & Mastodons", text: "Page-Ladson (Aucilla River) proves pre-Clovis humans lived here by ~14,550 cal yr BP; dung-fungus spores show megafauna collapsed by ~12,600 BP." }
+    ],
+    highConfidence: [
+      "LGM sea level stood ~120 m (~394–400 ft) lower, exposing the West Florida Shelf >100–200 km westward and nearly doubling Florida's land area; by 10 kya seas had risen to ~30–40 m below today.",
+      "LGM Florida was markedly cooler and drier (Lake Tulane 62,000-yr core), with >80% steeper Floridan Aquifer groundwater gradients and no Everglades marsh.",
+      "Page-Ladson preserves 6 unequivocal chert tools and a grooved mastodon tusk dated to ~14,550 cal yr BP (71 radiocarbon dates), with regional megafauna collapsing by ~12,600 cal yr BP."
+    ],
+    uncertainties: [
+      "The exact relative roles of human hunting vs. abrupt Younger Dryas climate shifts in driving Florida's megafaunal extinction.",
+      "Full density and layout of submerged Paleoindian camps now drowned beneath tens of meters of Gulf water and sediment on the West Florida Shelf.",
+      "Exact pixel-scale shoreline contours after accounting for local glacial isostatic adjustment (GIA) and karst subsidence."
+    ],
+    keyEvidence: [
+      "Page-Ladson submerged sinkhole (71 radiocarbon dates, Sporormiella spores), Lake Tulane 62,000-yr pollen/leaf-wax core, Little Salt Spring (27 m ledge), and USGS/BOEM West Florida Shelf bathymetry."
+    ],
+    hotspots: [
+      { x: 39.4, y: 55.0, title: "Exposed West Florida Shelf", desc: "A vast, flat limestone plain extending 100–200 km west of modern Tampa, crossed by incised paleorivers—now drowned beneath the Gulf." },
+      { x: 40.9, y: 20.6, title: "Page-Ladson Karst Oasis (~14,550 BP)", desc: "Today submerged under 9 m of Aucilla River water; during the Ice Age, a vital sinkhole watering hole where pre-Clovis people left stone tools and a grooved mastodon tusk." },
+      { x: 51.7, y: 59.1, title: "Little Salt Spring & Warm Mineral Springs", desc: "Deep, anoxic karst collapse sinkholes (60–76 m deep) that served as rare freshwater oases on the arid Late Pleistocene plain." }
+    ],
+    sources: [
+      { org: "USGS", title: "How Does Present Glacier Extent and Sea Level Compare to the Last Glacial Maximum?", url: "https://www.usgs.gov/faqs/how-does-present-glacier-extent-and-sea-level-compare-extent-glaciers-and-global-sea-level", note: "Confirms LGM sea level >400 ft (~120 m) lower ~20,000 years ago." },
+      { org: "Science Advances / PMC (Halligan et al., 2016)", title: "Pre-Clovis Occupation 14,550 Years Ago at the Page-Ladson Site, Florida", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4928949/", note: "71 radiocarbon dates, sea-level rise (100 m to 20 m below present), Younger Dryas aridity, and ~12,600 BP megafaunal collapse." },
+      { org: "Nature Geoscience (2010)", title: "Groundwater Reorganization in the Floridan Aquifer Following Deglaciation", url: "https://escholarship.org/content/qt0wd8s9jh/qt0wd8s9jh.pdf?v=lg", note: "Documents ~120 m LGM drop, nearly doubled platform area, >100 km west coast shift, and >80% aquifer gradient change." },
+      { org: "University of Miami Rosenstiel School", title: "Little Salt Spring Q & A", url: "https://www.earth.miami.edu/research/resources/little-salt-spring/about/q-and-a/index.html", note: "Geological profile of the 60–76 m deep anoxic karst sinkhole preserving Paleoindian/Archaic organics." }
+    ]
+  },
+  {
+    id: 8,
+    ageShort: "~2,000 ya",
+    shortTitle: "River of Grass",
+    seaTag: "−0.5 to −2 m",
+    title: "The Pre-Drainage River of Grass",
+    subtitle: "The modern coastline locks into place, and an unbroken 100-mile sheet of water flows from Lake Okeechobee to Florida Bay.",
+    epochName: "Late Holocene (Woodland Era, ~0 CE)",
+    ageDetail: "~2,000 years ago",
+    paleolat: "Modern (24.5°–31° N)",
+    continentPos: "Modern Florida Coastline",
+    seaLevel: "−0.5 to −2 m (−1.6 to −6.6 ft)",
+    seaUnc: "NE FL ~−0.5 to −1 m; minor SW FL debate",
+    landArea: "~98–100% of Natural Modern FL",
+    biome: "Unbroken Everglades sheet flow, barrier islands & shell mounds",
+    image: "assets/images/epoch_8.png",
+    surfaceImage: "assets/images/surface_8.jpg",
+    surfaceLabel: "Surface View · Pre-Drainage Everglades River of Grass",
+    surfaceCaption: "Moss-draped cypress tree islands rising from an unbroken, golden-green sawgrass marsh flowing silently toward Florida Bay with zero canals or cities.",
+    platformAligned: true,
+    confidencePct: 95,
+    confidenceLabel: "Very High Confidence (Peat Cores, Marshes & Archaeology)",
+    confidenceNote: "Everglades peat stratigraphy, salt-marsh foraminifera sea-level records, barrier-island cores, and Indigenous earthworks give us a high-resolution portrait of pre-drainage Florida.",
+    story: [
+      "Orbit over Florida 2,000 years ago—around the year 0 CE—and the silhouette is instantly familiar. As post-glacial sea-level rise slowed to a crawl (~1 millimeter per year), waves and longshore currents sculpted Florida's gleaming white barrier islands, Cape Canaveral, Tampa Bay, and the mangrove labyrinth of the Ten Thousand Islands.",
+      "Yet look closer at the interior, and modern civilization vanishes completely. There is no concrete sprawl along Miami or Tampa, no I-4 corridor, no dikes, and no checkerboard sugar fields. Instead, a broader, undiked Lake Okeechobee spills silently southward into the unobstructed Greater Everglades—a living 'River of Grass' 100 miles long and 30 miles wide, creeping down a gentle 12-to-14-foot slope toward Florida Bay. From space, its slow current combs the sawgrass marshes and dark-green cypress tree islands into unmistakable north–south teardrop ribbons.",
+      "Florida was far from empty wilderness. Along the St. Johns River, estuaries, and Kissimmee–Okeechobee watershed, thriving Woodland-era Indigenous societies—including Belle Glade and early Caloosahatchee/Glades communities—were reshaping local shores with gleaming white shell mounds and geometric circular-linear sand earthworks aligned to the sky."
+    ],
+    fieldNotes: [
+      { label: "Orbital Palette", text: "Lush emerald pine flatwoods, dark-black Lake Okeechobee, golden-olive striated Everglades sheet flow, and brilliant white barrier beaches." },
+      { label: "Human Footprints", text: "Belle Glade circular-linear earthworks and early coastal shell mounds (like Estero Bay) were active—though the grand Calusa capital at Mound Key peaked later, AD 1000–1400." },
+      { label: "Try Split Compare", text: "Click 'Split Compare' above and choose '20–10 kya' or '125–100 kya' to drag the slider and watch Florida's coastline expand and drown." }
+    ],
+    highConfidence: [
+      "Modern barrier-island sectors largely formed within the last ~3,000 years as sea level stabilized near modern (~0.5–2 m below present; Keys reef tract initiated ~6–8 ka).",
+      "Everglades basal peat began accumulating ~4,200–4,900 BP; pre-drainage sheet flow ran uninterrupted ~100 miles from Lake Okeechobee to Florida Bay across a 12–14 ft gradient.",
+      "St. Johns River wetlands stabilized by ~5,500 BP; Indigenous shell middens and Belle Glade circular-linear earthworks (Fort Center, Big Mound City) were established across the watershed."
+    ],
+    uncertainties: [
+      "Sub-meter regional sea-level nuances: NE Florida salt-marsh cores show monotonic rise without a highstand (Hawkes et al. 2016), whereas some SW/west-central barrier studies debate minor meter-scale fluctuations.",
+      "Exact pre-drainage southern shoreline of Lake Okeechobee at ~0 CE prior to 20th-century Hoover Dike construction.",
+      "Orbital visibility of Indigenous earthworks: natural ridge-and-slough hydrology dominated high-orbit views, while Belle Glade rings and shell mounds stood out at low-altitude scales (note: Mound Key's monumental Calusa canals/watercourts date primarily to AD 1000–1400)."
+    ],
+    keyEvidence: [
+      "Everglades basal peat & marl cores, NE Florida foraminifera salt-marsh cores (Hawkes et al., 2016), USGS 5-sector coastal stratigraphy, Belle Glade Type B earthworks, and Mound House / Mound Key archaeology."
+    ],
+    hotspots: [
+      { x: 60.8, y: 73.1, title: "Unobstructed Everglades 'River of Grass'", desc: "A 100-mile-long, 30-mile-wide sheet of freshwater flowing south from Lake Okeechobee, combing teardrop tree islands into N–S striations." },
+      { x: 60.4, y: 60.6, title: "Undiked Lake Okeechobee & Belle Glade", desc: "A broader natural lake surrounded by marshes and geometric Belle Glade circular-linear sand earthworks (Fort Center, Big Mound City)." },
+      { x: 53.6, y: 66.9, title: "Southwest Estuaries & Early Shell Mounds", desc: "Mangrove-fringed bays studded with early coastal shell mounds (~2,000 BP at Estero Bay), precursors to the later AD 1000–1400 Calusa kingdom." },
+      { x: 61.9, y: 41.5, title: "Young Barrier Islands & Cape Canaveral", desc: "Wave-sculpted white quartz sand barriers (<3,000 years old) framing the St. Johns River corridor and Atlantic coast." }
+    ],
+    sources: [
+      { org: "USGS Publications Warehouse (Davis, Hine, & Shinn, 1992)", title: "Holocene Coastal Development on the Florida Peninsula", url: "https://www.usgs.gov/publications/holocene-coastal-development-florida-peninsula", note: "Defines Florida's five coastal sectors, Keys initiation (6–8 ka), and barrier-island formation (<3 ka)." },
+      { org: "National Park Service", title: "Geology of Everglades National Park", url: "https://www.nps.gov/ever/learn/nature/evergeology.htm?level=1", note: "Primary overview of pre-drainage sheet flow (~100 mi, 12–14 ft drop), marl vs. peat soils, and Ten Thousand Islands." },
+      { org: "Florida Museum of Natural History (2018)", title: "The Belle Glade Monumental Landscape", url: "https://www.floridamuseum.ufl.edu/rrc/blog/the-belle-glade-monumental-landscape/", note: "Details Type B circular-linear sand earthworks built around Lake Okeechobee and the Kissimmee Valley." },
+      { org: "Florida Museum of Natural History (2020)", title: "Investigating the Calusa", url: "https://www.floridamuseum.ufl.edu/science/investigating-the-calusa/", note: "Synthesizes SW Florida shell mounds and clarifies that Mound Key's monumental peak occurred AD 1000–1400." },
+      { org: "Woods Hole Oceanographic Institution (Hawkes et al., 2016)", title: "Relative Sea-Level Change in Northeastern Florida During the Last 8.0 ka", url: "https://www2.whoi.edu/site/coastalgroup/wp-content/uploads/sites/139/2021/07/Hawkes-2016-Relative-sea-level-change-in-northeastern-Florida-USA-during-the-last-8.0-KA.pdf", note: "25 salt-marsh foraminifera sea-level index points constraining Late Holocene rise (~1.17 mm/yr at 2.3 ka)." }
+    ]
+  }
+];
+
+// Sea-level chart data points (100 Ma to 2 kya, 100% tool-verified)
+const SEA_POINTS = [
+  { epochId: 3, label: "100 Ma", sub: "Cretaceous", val: 100, low: 50, high: 150 },
+  { epochId: 4, label: "30–25 Ma", sub: "Oligocene Low", val: -20, low: -30, high: -10 },
+  { epochId: 5, label: "5–3 Ma", sub: "Pliocene Warm", val: 22, low: 12, high: 32 },
+  { epochId: 6, label: "120 kya", sub: "MIS 5e Peak", val: 7.5, low: 6, high: 9 },
+  { epochId: 7, label: "20 kya", sub: "Ice Age LGM", val: -120, low: -125, high: -115 },
+  { epochId: 7, label: "10 kya", sub: "Early Holocene", val: -35, low: -40, high: -30 },
+  { epochId: 8, label: "2 kya", sub: "River of Grass", val: -1, low: -2, high: -0.5 }
+];
+
+const state = {
+  currentEpochId: 8, // Start at ~2,000 ya (immediately recognizable) or user can scrub anywhere
+  reverseOrder: false, // false: Deep Time (1) -> 2,000 ya (8)
+  activeTab: "story",
+  viewMode: "orbital", // "orbital" | "surface"
+  showCoast: true,
+  showHotspots: true,
+  compareMode: false,
+  compareEpochId: 7,
+  compareSplit: 50,
+  selectedHotspotIdx: 0,
+  playing: false,
+  playTimer: null
+};
+
+function getOrderedEpochs() {
+  return state.reverseOrder ? [...EPOCHS].reverse() : EPOCHS;
+}
+function getEpochById(id) {
+  return EPOCHS.find(e => e.id === id) || EPOCHS[EPOCHS.length - 1];
+}
+
+function renderTimeline() {
+  const ordered = getOrderedEpochs();
+  const rail = document.getElementById("epochRail");
+  rail.innerHTML = "";
+  ordered.forEach((ep) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "epoch-btn" + (ep.id === state.currentEpochId ? " active" : "");
+    btn.innerHTML = `
+      <span class="ep-age">${ep.ageShort}</span>
+      <span class="ep-short">${ep.shortTitle}</span>
+      <span class="ep-sea">${ep.seaTag}</span>
+    `;
+    btn.addEventListener("click", () => selectEpoch(ep.id));
+    rail.appendChild(btn);
+  });
+
+  const idx = ordered.findIndex(e => e.id === state.currentEpochId);
+  const scrubber = document.getElementById("timeScrubber");
+  scrubber.value = String(idx >= 0 ? idx : 0);
+  document.getElementById("scrubLeft").textContent = ordered[0].ageShort;
+  document.getElementById("scrubRight").textContent = ordered[ordered.length - 1].ageShort;
+  document.getElementById("stepCounter").textContent = `Horizon ${idx + 1} of ${ordered.length}`;
+  document.getElementById("btnDirection").textContent = state.reverseOrder
+    ? "Order: 2,000 ya → Deep Time"
+    : "Order: Deep Time → 2,000 ya";
+}
+
+function renderViewport() {
+  const ep = getEpochById(state.currentEpochId);
+  const isSurface = state.viewMode === "surface";
+  const mainImg = document.getElementById("mainOrbitalImg");
+  mainImg.src = isSurface ? ep.surfaceImage : ep.image;
+  mainImg.alt = isSurface
+    ? `${ep.surfaceLabel}: ${ep.title} (${ep.ageShort})`
+    : `Orbital paleogeography view of Florida: ${ep.title} (${ep.ageShort})`;
+
+  document.getElementById("btnVantageOrbital").classList.toggle("active", !isSurface);
+  document.getElementById("btnVantageSurface").classList.toggle("active", isSurface);
+
+  const surfBadge = document.getElementById("surfaceBadge");
+  surfBadge.classList.toggle("visible", isSurface);
+  document.getElementById("surfaceBadgeTitle").textContent = ep.surfaceLabel;
+  document.getElementById("surfaceBadgeCaption").textContent = ep.surfaceCaption;
+
+  // Coastline overlay
+  const coastSvg = document.getElementById("coastOverlay");
+  const tecNote = document.getElementById("tectonicNote");
+  const btnCoast = document.getElementById("btnCoast");
+  btnCoast.classList.toggle("active", state.showCoast);
+  btnCoast.disabled = isSurface;
+  btnCoast.style.opacity = isSurface ? "0.4" : "1";
+  if (!isSurface && state.showCoast && ep.platformAligned) {
+    coastSvg.classList.remove("hidden");
+    tecNote.classList.remove("visible");
+  } else if (!isSurface && state.showCoast && !ep.platformAligned) {
+    coastSvg.classList.add("hidden");
+    tecNote.classList.add("visible");
+  } else {
+    coastSvg.classList.add("hidden");
+    tecNote.classList.remove("visible");
+  }
+
+  // Split Compare mode (valid on platformAligned epochs 3-8; auto-notes if epoch 1-2)
+  const btnCompare = document.getElementById("btnCompare");
+  const compareSelect = document.getElementById("compareSelect");
+  const compareLayer = document.getElementById("compareLayer");
+  const compareDivider = document.getElementById("compareDivider");
+  const compareRange = document.getElementById("compareRange");
+  const badgeL = document.getElementById("compareBadgeLeft");
+  const badgeR = document.getElementById("compareBadgeRight");
+
+  const canCompare = !isSurface && state.compareMode && ep.platformAligned;
+  btnCompare.classList.toggle("active", !isSurface && state.compareMode);
+  btnCompare.disabled = isSurface || !ep.platformAligned;
+  btnCompare.style.opacity = (!isSurface && ep.platformAligned) ? "1" : "0.4";
+  btnCompare.title = ep.platformAligned
+    ? "Split-screen compare (Shortcut: C)"
+    : "Split compare available for Epochs 3–8 (Florida Platform frame)";
+
+  if (canCompare) {
+    if (state.compareEpochId === ep.id || !getEpochById(state.compareEpochId).platformAligned) {
+      state.compareEpochId = ep.id === 8 ? 7 : 8;
+    }
+    const compEp = getEpochById(state.compareEpochId);
+    compareSelect.style.display = "inline-block";
+    compareSelect.innerHTML = EPOCHS.filter(e => e.platformAligned && e.id !== ep.id)
+      .map(e => `<option value="${e.id}" ${e.id === compEp.id ? "selected" : ""}>Compare: ${e.ageShort} (${e.shortTitle})</option>`)
+      .join("");
+    document.getElementById("compareOrbitalImg").src = compEp.image;
+    compareLayer.classList.add("active");
+    compareDivider.classList.add("active");
+    compareRange.classList.add("active");
+    badgeL.classList.add("active");
+    badgeR.classList.add("active");
+    badgeL.textContent = `LEFT: ${ep.ageShort}`;
+    badgeR.textContent = `RIGHT: ${compEp.ageShort}`;
+    updateCompareClip();
+  } else {
+    compareSelect.style.display = "none";
+    compareLayer.classList.remove("active");
+    compareDivider.classList.remove("active");
+    compareRange.classList.remove("active");
+    badgeL.classList.remove("active");
+    badgeR.classList.remove("active");
+  }
+
+  // Hotspots
+  const hLayer = document.getElementById("hotspotLayer");
+  const btnHot = document.getElementById("btnHotspots");
+  btnHot.disabled = isSurface;
+  btnHot.style.opacity = isSurface ? "0.4" : "1";
+  btnHot.classList.toggle("active", !isSurface && state.showHotspots);
+  hLayer.classList.toggle("hidden", isSurface || !state.showHotspots || canCompare);
+  hLayer.innerHTML = "";
+
+  if (state.selectedHotspotIdx >= ep.hotspots.length) state.selectedHotspotIdx = 0;
+
+  ep.hotspots.forEach((h, i) => {
+    const pin = document.createElement("button");
+    pin.type = "button";
+    pin.className = "hotspot-pin" + (i === state.selectedHotspotIdx ? " selected" : "");
+    pin.style.left = h.x + "%";
+    pin.style.top = h.y + "%";
+    pin.textContent = String(i + 1);
+    pin.setAttribute("aria-label", h.title);
+    pin.addEventListener("click", () => {
+      state.selectedHotspotIdx = i;
+      renderHotspotDrawer();
+      renderViewportPinsOnly();
+    });
+    hLayer.appendChild(pin);
+  });
+
+  renderHotspotDrawer();
+
+  // Telemetry strip
+  document.getElementById("teleEpoch").textContent = ep.epochName;
+  document.getElementById("teleAge").textContent = ep.ageDetail;
+  document.getElementById("teleLat").textContent = ep.paleolat;
+  document.getElementById("telePos").textContent = ep.continentPos;
+  document.getElementById("teleSea").textContent = ep.seaLevel;
+  document.getElementById("teleSeaUnc").textContent = ep.seaUnc;
+  document.getElementById("teleArea").textContent = ep.landArea;
+  document.getElementById("teleBiome").textContent = ep.biome;
+}
+
+function renderViewportPinsOnly() {
+  const pins = document.querySelectorAll("#hotspotLayer .hotspot-pin");
+  pins.forEach((p, idx) => p.classList.toggle("selected", idx === state.selectedHotspotIdx));
+}
+
+function renderHotspotDrawer() {
+  const ep = getEpochById(state.currentEpochId);
+  const h = ep.hotspots[state.selectedHotspotIdx] || ep.hotspots[0];
+  document.getElementById("hotspotTitle").textContent = `${state.selectedHotspotIdx + 1}. ${h.title}`;
+  document.getElementById("hotspotDesc").textContent = h.desc;
+  const chips = document.getElementById("hotspotChips");
+  chips.innerHTML = "";
+  ep.hotspots.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hotspot-chip" + (i === state.selectedHotspotIdx ? " active" : "");
+    b.textContent = `${i + 1}. ${item.title}`;
+    b.addEventListener("click", () => {
+      state.selectedHotspotIdx = i;
+      renderHotspotDrawer();
+      renderViewportPinsOnly();
+    });
+    chips.appendChild(b);
+  });
+}
+
+function updateCompareClip() {
+  const pct = state.compareSplit;
+  document.getElementById("compareLayer").style.clipPath = `inset(0 0 0 ${pct}%)`;
+  document.getElementById("compareDivider").style.left = pct + "%";
+}
+
+function renderNarrative() {
+  const ep = getEpochById(state.currentEpochId);
+  document.getElementById("heroKicker").textContent = `${ep.ageShort} · ${ep.epochName}`;
+  document.getElementById("heroTitle").textContent = ep.title;
+  document.getElementById("heroSubtitle").textContent = ep.subtitle;
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const isAct = btn.dataset.tab === state.activeTab;
+    btn.classList.toggle("active", isAct);
+    btn.setAttribute("aria-selected", String(isAct));
+  });
+
+  const body = document.getElementById("tabBody");
+  if (state.activeTab === "story") {
+    const paragraphs = ep.story.map(p => `<p>${p}</p>`).join("");
+    const notes = ep.fieldNotes.map(n => `
+      <div class="field-note">
+        <strong>${n.label}</strong>
+        <span>${n.text}</span>
+      </div>
+    `).join("");
+    const isSurf = state.viewMode === "surface";
+    const cardHtml = `
+      <div class="surface-card">
+        <div class="surface-thumb-wrap" id="surfaceThumbBtn" title="Toggle main viewport between Orbital and Surface Close-Up">
+          <img src="${isSurf ? ep.image : ep.surfaceImage}" alt="${ep.surfaceLabel}">
+          <span class="surface-thumb-pill">${isSurf ? "Switch Main View to Orbit ↗" : "Expand Close-Up View ↗"}</span>
+        </div>
+        <div class="surface-card-body">
+          <div class="surface-card-kicker">${ep.surfaceLabel}</div>
+          <div class="surface-card-cap">${ep.surfaceCaption}</div>
+        </div>
+      </div>
+    `;
+    body.innerHTML = `${cardHtml}<div class="prose">${paragraphs}</div><div class="field-notes">${notes}</div>`;
+    const thumbBtn = document.getElementById("surfaceThumbBtn");
+    if (thumbBtn) {
+      thumbBtn.addEventListener("click", () => {
+        state.viewMode = state.viewMode === "surface" ? "orbital" : "surface";
+        renderViewport();
+        renderNarrative();
+      });
+    }
+  } else if (state.activeTab === "evidence") {
+    const color = ep.confidencePct >= 85 ? "#34d399" : ep.confidencePct >= 70 ? "#38bdf8" : "#f59e0b";
+    const hiList = ep.highConfidence.map(item => `<li>${item}</li>`).join("");
+    const unList = ep.uncertainties.map(item => `<li>${item}</li>`).join("");
+    const evList = ep.keyEvidence.map(item => `<li>${item}</li>`).join("");
+    body.innerHTML = `
+      <div class="confidence-box">
+        <div class="conf-row">
+          <span>Orbital Reconstruction Confidence</span>
+          <span style="color:${color}">${ep.confidencePct}% · ${ep.confidenceLabel}</span>
+        </div>
+        <div class="conf-track"><div class="conf-fill" style="width:${ep.confidencePct}%;background:${color};"></div></div>
+        <div class="conf-caption">${ep.confidenceNote}</div>
+      </div>
+      <div class="evidence-block high">
+        <h4>What We Know With High Confidence</h4>
+        <ul>${hiList}</ul>
+      </div>
+      <div class="evidence-block infer">
+        <h4>Best Scientific Inference &amp; Open Questions</h4>
+        <ul>${unList}</ul>
+      </div>
+      <div class="evidence-block rock">
+        <h4>Primary Geological &amp; Archaeological Archives</h4>
+        <ul>${evList}</ul>
+      </div>
+    `;
+  } else {
+    const cards = ep.sources.map(s => `
+      <a class="source-card" href="${s.url}" target="_blank" rel="noopener noreferrer">
+        <div class="source-org">${s.org} ↗</div>
+        <div class="source-title">${s.title}</div>
+        <div class="source-note">${s.note}</div>
+      </a>
+    `).join("");
+    body.innerHTML = `<div class="source-list">${cards}</div>`;
+  }
+}
+
+function renderSeaLevelChart() {
+  const svg = document.getElementById("seaLevelChart");
+  const W = 760, H = 220;
+  const padL = 56, padR = 26, padT = 20, padB = 48;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const minY = -140, maxY = 160;
+
+  const yOf = (m) => padT + ((maxY - m) / (maxY - minY)) * plotH;
+  const xOf = (i) => padL + (i / (SEA_POINTS.length - 1)) * plotW;
+
+  const zeroY = yOf(0);
+  let gridHtml = "";
+  [-120, -60, 0, 60, 120].forEach(val => {
+    const y = yOf(val);
+    const isZero = val === 0;
+    gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isZero ? 'rgba(56,189,248,0.55)' : 'rgba(148,184,224,0.12)'}" stroke-dasharray="${isZero ? '5 4' : ''}" stroke-width="${isZero ? 1.5 : 1}"/>`;
+    gridHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="${isZero ? '#38bdf8' : '#7f93ad'}" font-size="11" font-family="ui-monospace, monospace">${val > 0 ? '+' + val : val}m</text>`;
+  });
+  gridHtml += `<text x="${W - padR}" y="${zeroY - 6}" text-anchor="end" fill="#38bdf8" font-size="10" font-family="ui-monospace, monospace">Modern Sea Level (0 m)</text>`;
+
+  // Area & Line path
+  const pts = SEA_POINTS.map((p, i) => [xOf(i), yOf(p.val)]);
+  const lineD = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
+  const areaD = lineD + ` L${pts[pts.length - 1][0].toFixed(1)},${zeroY.toFixed(1)} L${pts[0][0].toFixed(1)},${zeroY.toFixed(1)} Z`;
+
+  let nodesHtml = "";
+  SEA_POINTS.forEach((p, i) => {
+    const cx = xOf(i), cy = yOf(p.val);
+    const yHi = yOf(p.high), yLo = yOf(p.low);
+    const isAct = p.epochId === state.currentEpochId;
+    nodesHtml += `
+      <g class="sea-node" data-epoch="${p.epochId}" style="cursor:pointer;">
+        <line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="rgba(45,212,191,0.55)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="${isAct ? 7 : 5}" fill="${isAct ? '#f59e0b' : '#2dd4bf'}" stroke="#070c16" stroke-width="2"/>
+        <text x="${cx}" y="${cy - 11}" text-anchor="middle" fill="${isAct ? '#fde68a' : '#dbeafe'}" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">${p.val > 0 ? '+' + p.val : p.val}m</text>
+        <text x="${cx}" y="${H - 22}" text-anchor="middle" fill="${isAct ? '#fff' : '#9eb0c7'}" font-size="11" font-weight="${isAct ? '700' : '600'}">${p.label}</text>
+        <text x="${cx}" y="${H - 8}" text-anchor="middle" fill="#6f849f" font-size="9.5">${p.sub}</text>
+      </g>
+    `;
+  });
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.04"/>
+      </linearGradient>
+    </defs>
+    ${gridHtml}
+    <path d="${areaD}" fill="url(#seaGrad)"/>
+    <path d="${lineD}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+    ${nodesHtml}
+  `;
+
+  svg.querySelectorAll(".sea-node").forEach(node => {
+    node.addEventListener("click", () => selectEpoch(Number(node.dataset.epoch)));
+  });
+}
+
+function selectEpoch(id) {
+  state.currentEpochId = id;
+  state.selectedHotspotIdx = 0;
+  renderAll();
+}
+
+function stepEpoch(delta) {
+  const ordered = getOrderedEpochs();
+  const idx = ordered.findIndex(e => e.id === state.currentEpochId);
+  const nextIdx = (idx + delta + ordered.length) % ordered.length;
+  selectEpoch(ordered[nextIdx].id);
+}
+
+function togglePlay() {
+  if (state.playing) {
+    clearInterval(state.playTimer);
+    state.playTimer = null;
+    state.playing = false;
+    document.getElementById("btnPlay").textContent = "▶ Orbital Tour";
+  } else {
+    state.playing = true;
+    document.getElementById("btnPlay").textContent = "⏸ Pause Tour";
+    state.playTimer = setInterval(() => stepEpoch(1), 4200);
+  }
+}
+
+
+const ERA_THEMES = {
+  1: { accent: "#f97316", glow: "rgba(249, 115, 22, 0.22)" },
+  2: { accent: "#f59e0b", glow: "rgba(245, 158, 11, 0.22)" },
+  3: { accent: "#06b6d4", glow: "rgba(6, 182, 212, 0.24)" },
+  4: { accent: "#14b8a6", glow: "rgba(20, 184, 166, 0.24)" },
+  5: { accent: "#10b981", glow: "rgba(16, 185, 129, 0.22)" },
+  6: { accent: "#22d3ee", glow: "rgba(34, 211, 238, 0.24)" },
+  7: { accent: "#eab308", glow: "rgba(234, 179, 8, 0.20)" },
+  8: { accent: "#34d399", glow: "rgba(52, 211, 153, 0.22)" }
+};
+
+function applyEraTheme(id) {
+  const t = ERA_THEMES[id] || ERA_THEMES[8];
+  document.documentElement.style.setProperty("--era-accent", t.accent);
+  document.documentElement.style.setProperty("--era-glow", t.glow);
+}
+
+function renderAll() {
+  applyEraTheme(state.currentEpochId);
+  renderTimeline();
+  renderViewport();
+  renderNarrative();
+  renderSeaLevelChart();
+}
+
+// Wire Event Listeners
+document.getElementById("timeScrubber").addEventListener("input", (e) => {
+  const ordered = getOrderedEpochs();
+  const idx = Number(e.target.value);
+  if (ordered[idx]) selectEpoch(ordered[idx].id);
+});
+document.getElementById("btnDirection").addEventListener("click", () => {
+  state.reverseOrder = !state.reverseOrder;
+  renderTimeline();
+});
+document.getElementById("btnPlay").addEventListener("click", togglePlay);
+document.getElementById("btnVantageOrbital").addEventListener("click", () => {
+  state.viewMode = "orbital";
+  renderViewport();
+  renderNarrative();
+});
+document.getElementById("btnVantageSurface").addEventListener("click", () => {
+  state.viewMode = "surface";
+  renderViewport();
+  renderNarrative();
+});
+document.getElementById("btnBackOrbital").addEventListener("click", () => {
+  state.viewMode = "orbital";
+  renderViewport();
+  renderNarrative();
+});
+document.getElementById("btnCoast").addEventListener("click", () => {
+  state.showCoast = !state.showCoast;
+  renderViewport();
+});
+document.getElementById("btnHotspots").addEventListener("click", () => {
+  state.showHotspots = !state.showHotspots;
+  renderViewport();
+});
+document.getElementById("btnCompare").addEventListener("click", () => {
+  if (!getEpochById(state.currentEpochId).platformAligned) return;
+  state.compareMode = !state.compareMode;
+  renderViewport();
+});
+document.getElementById("compareSelect").addEventListener("change", (e) => {
+  state.compareEpochId = Number(e.target.value);
+  renderViewport();
+});
+document.getElementById("compareRange").addEventListener("input", (e) => {
+  state.compareSplit = Number(e.target.value);
+  updateCompareClip();
+});
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.activeTab = btn.dataset.tab;
+    renderNarrative();
+  });
+});
+document.getElementById("btnPrev").addEventListener("click", () => stepEpoch(-1));
+document.getElementById("btnNext").addEventListener("click", () => stepEpoch(1));
+
+// Modal
+const modal = document.getElementById("aboutModal");
+document.getElementById("btnAbout").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("btnCloseModal").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") stepEpoch(1);
+  else if (e.key === "ArrowLeft") stepEpoch(-1);
+  else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  else if (e.key.toLowerCase() === "v") { state.viewMode = state.viewMode === "surface" ? "orbital" : "surface"; renderViewport(); renderNarrative(); }
+  else if (e.key.toLowerCase() === "o") { state.showCoast = !state.showCoast; renderViewport(); }
+  else if (e.key.toLowerCase() === "h") { state.showHotspots = !state.showHotspots; renderViewport(); }
+  else if (e.key.toLowerCase() === "c") {
+    if (getEpochById(state.currentEpochId).platformAligned) {
+      state.compareMode = !state.compareMode; renderViewport();
+    }
+  } else if (e.key === "Escape") { modal.classList.remove("open"); }
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>
